@@ -41,8 +41,8 @@
   function targetFrameRect(){
     const vw = window.innerWidth;
     const vh = window.innerHeight;
-    const w = Math.round(Math.min(430, Math.max(320, vw * 0.28)));
-    const h = Math.round(Math.min(420, Math.max(350, vh * 0.46)));
+    const w = Math.round(Math.min(460, Math.max(320, vw * 0.34)));
+    const h = 180;
     return {
       left: Math.round((vw - w) / 2),
       top: Math.round((vh - h) / 2),
@@ -54,22 +54,20 @@
   function buildInnerHtml(title, closable){
     return (
       '<div class="pwInner">' +
-        '<div class="pwTop">' +
-          '<div>' +
-            '<span class="pwEyebrow">Protected Case Study</span>' +
-            '<h2 class="pwTitle">' + title + '</h2>' +
-          '</div>' +
+        '<div class="pwBarHead">' +
+          '<p class="pwLead">Enter the password to unlock all case studies.</p>' +
           (closable ? '<button type="button" class="pwClose" aria-label="Close">×</button>' : '') +
         '</div>' +
         '<form class="pwForm" autocomplete="off" novalidate>' +
-          '<p class="pwLead">Enter the password to unlock all case studies.</p>' +
           '<div class="pwFieldRow">' +
             '<input class="pwInput" type="password" inputmode="numeric" placeholder="Enter password" aria-label="Portfolio password" autocomplete="current-password" />' +
             '<button class="pwSubmit" type="submit">Unlock</button>' +
           '</div>' +
-          '<div class="pwErr" role="alert" aria-live="polite"></div>' +
         '</form>' +
-        '<div class="pwFoot">Need access? <a href="mailto:chuyisun6@gmail.com">Contact me</a></div>' +
+        '<div class="pwFootRow">' +
+          '<div class="pwFoot">Need access? <a href="mailto:chuyisun6@gmail.com">Contact me</a></div>' +
+          '<div class="pwErr" role="alert" aria-live="polite"></div>' +
+        '</div>' +
       '</div>'
     );
   }

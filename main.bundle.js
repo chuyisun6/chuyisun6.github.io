@@ -349,6 +349,14 @@ document.fonts.ready.then(measure);
  addEventListener('scroll',()=>{lastScrollAt=performance.now()},{passive:true})
 
  function getBoxes(){
+  if(document.body.classList.contains('pw-open')){
+   const pwEl=document.querySelector('.pwGate.is-active .pwFrame')
+   if(pwEl){
+    const r=pwEl.getBoundingClientRect()
+    if(r.width>10&&r.height>10)return [{el:pwEl,r}]
+   }
+   return []
+  }
   const out=[]
   for(let i=0;i<boxEls.length;i++){
    if(boxEls[i]===intro&&scrollY>H*.28)continue
@@ -358,6 +366,7 @@ document.fonts.ready.then(measure);
   return out
  }
  function getLines(){
+  if(document.body.classList.contains('pw-open'))return []
   const out=[]
   const cur=document.querySelector('nav a[aria-current] b, nav a:hover b')
   if(cur){
@@ -414,6 +423,15 @@ document.fonts.ready.then(measure);
 
  // Pick a specific intentional point on a hairline to gently tap when the user pauses
  function pickTargetPoint(boxes){
+  if(document.body.classList.contains('pw-open')){
+   const pwObj=boxes[0]
+   if(!pwObj)return null
+   const r=pwObj.r,edge=Math.floor(Math.random()*4)
+   if(edge===0)return{x:r.left+r.width*(0.12+Math.random()*0.76),y:r.top}
+   if(edge===1)return{x:r.left+r.width*(0.12+Math.random()*0.76),y:r.bottom}
+   if(edge===2)return{x:r.left,y:r.top+r.height*(0.18+Math.random()*0.64)}
+   return{x:r.right,y:r.top+r.height*(0.18+Math.random()*0.64)}
+  }
   const onHero=scrollY<H*.24
   if(onHero){
    const introObj=boxes.find(b=>b.el===intro)

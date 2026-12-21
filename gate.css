@@ -1,7 +1,8 @@
-/* Shared Editorial Password Gate — Matches Homepage .intro Hairline Frame */
+/* Shared Editorial Password Bar — Matches Homepage Hairline Aesthetic */
 html.pw-locked{overflow:hidden !important}
 html.pw-locked body > :not(.pwGate){visibility:hidden !important;pointer-events:none !important}
 body.pw-open{overflow:hidden !important}
+body.pw-open #bouncers{z-index:9992 !important}
 body.pw-open .workStream,
 body.pw-open nav{
   opacity:0 !important;
@@ -70,8 +71,8 @@ body.pw-open nav{
 .pwGate.is-standalone .pwFrame{
   left:50%;
   top:50%;
-  width:clamp(320px,28vw,430px);
-  height:clamp(350px,46svh,420px);
+  width:clamp(320px,34vw,460px);
+  height:180px;
   transform:translate(-50%,-50%);
 }
 .pwGate.is-standalone.is-leaving .pwFrame{
@@ -85,13 +86,13 @@ body.pw-open nav{
   height:100%;
   width:100%;
   box-sizing:border-box;
-  padding:clamp(22px,2vw,32px);
+  padding:22px 26px 20px;
   display:flex;
   flex-direction:column;
   justify-content:space-between;
   opacity:0;
-  transform:translateY(8px);
-  transition:opacity .32s cubic-bezier(.22,1,.36,1) .14s,transform .38s cubic-bezier(.22,1,.36,1) .14s;
+  transform:translateY(6px);
+  transition:opacity .3s cubic-bezier(.22,1,.36,1) .14s,transform .36s cubic-bezier(.22,1,.36,1) .14s;
 }
 .pwGate.is-ready .pwInner,
 .pwGate.is-standalone .pwInner{
@@ -101,39 +102,31 @@ body.pw-open nav{
 .pwGate.is-closing .pwInner,
 .pwGate.is-leaving .pwInner{
   opacity:0;
-  transform:translateY(-6px);
-  transition:opacity .16s ease,transform .16s ease;
+  transform:translateY(-4px);
+  transition:opacity .15s ease,transform .15s ease;
 }
 
-.pwTop{
+.pwBarHead{
   display:flex;
-  align-items:flex-start;
+  align-items:center;
   justify-content:space-between;
-  gap:16px;
+  gap:12px;
 }
-.pwEyebrow{
-  display:block;
-  font:400 11.5px/1.3 Arial,sans-serif;
-  letter-spacing:.08em;
-  text-transform:uppercase;
-  color:rgba(255,255,255,.68);
-  margin-bottom:10px;
-}
-.pwTitle{
+.pwLead{
   margin:0;
-  font:700 clamp(22px,1.75vw,30px)/1.12 NeueMontreal,Arial,sans-serif;
-  letter-spacing:-.03em;
-  color:#ffffff;
+  font:400 14px/1.35 Arial,sans-serif;
+  color:rgba(255,255,255,.88);
+  letter-spacing:-.01em;
 }
 .pwClose{
   flex-shrink:0;
-  width:32px;
-  height:32px;
+  width:26px;
+  height:26px;
   border-radius:50%;
-  border:1px solid rgba(255,255,255,.32);
+  border:1px solid rgba(255,255,255,.28);
   background:transparent;
-  color:rgba(255,255,255,.86);
-  font:400 18px/1 Arial,sans-serif;
+  color:rgba(255,255,255,.82);
+  font:400 16px/1 Arial,sans-serif;
   display:grid;
   place-items:center;
   cursor:pointer;
@@ -149,20 +142,14 @@ body.pw-open nav{
 .pwForm{
   display:flex;
   flex-direction:column;
-  gap:14px;
-  margin:auto 0;
-  padding:16px 0;
-}
-.pwLead{
+  gap:0;
   margin:0;
-  font:400 13.5px/1.48 Arial,sans-serif;
-  color:rgba(255,255,255,.78);
 }
 .pwFieldRow{
   display:flex;
   align-items:center;
   gap:10px;
-  border-bottom:1px solid rgba(255,255,255,.45);
+  border-bottom:1px solid rgba(255,255,255,.48);
   padding-bottom:8px;
   transition:border-color .2s ease;
 }
@@ -181,9 +168,9 @@ body.pw-open nav{
   padding:4px 0;
 }
 .pwInput::placeholder{
-  color:rgba(255,255,255,.45);
+  color:rgba(255,255,255,.48);
   letter-spacing:0;
-  font-size:14px;
+  font-size:14.5px;
 }
 .pwSubmit{
   flex-shrink:0;
@@ -201,29 +188,32 @@ body.pw-open nav{
 .pwSubmit:active{transform:translateY(0)}
 .pwSubmit:disabled{opacity:.65;cursor:default}
 
-.pwErr{
+.pwFootRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
   min-height:17px;
-  font:400 12.5px/1.35 Arial,sans-serif;
-  color:#ffd2d2;
-  opacity:0;
-  transform:translateY(-2px);
-  transition:opacity .2s ease,transform .2s ease;
 }
-.pwErr.is-show{
-  opacity:1;
-  transform:none;
-}
-
 .pwFoot{
-  font:400 12px/1.4 Arial,sans-serif;
-  color:rgba(255,255,255,.62);
+  font:400 12px/1.35 Arial,sans-serif;
+  color:rgba(255,255,255,.66);
 }
 .pwFoot a{
-  color:rgba(255,255,255,.88);
+  color:rgba(255,255,255,.92);
   text-decoration:underline;
   text-underline-offset:3px;
 }
 .pwFoot a:hover{color:#ffffff}
+
+.pwErr{
+  font:400 12px/1.35 Arial,sans-serif;
+  color:#ffd2d2;
+  opacity:0;
+  transition:opacity .2s ease;
+  text-align:right;
+}
+.pwErr.is-show{opacity:1}
 
 @keyframes pwShake{
   0%,100%{transform:translateX(0)}
@@ -247,6 +237,6 @@ body.pw-open nav{
 }
 
 @media(max-width:600px){
-  .pwInner{padding:22px 20px}
-  .pwTitle{font-size:22px}
+  .pwInner{padding:20px 18px 18px}
+  .pwLead{font-size:13px}
 }
