@@ -3,6 +3,9 @@
   const SHA_TARGET = '2fd4180cd47c3b09c60cfc709e2da58c86b0f23a773ff1ce7c03b0850ac96674';
   const FNV_TARGET = 0x66e48370;
   let memUnlocked = false;
+  try{
+    if(/[?&]lock=1(?:&|$)/.test(location.search)) localStorage.removeItem(STORAGE_KEY);
+  }catch(_){}
 
   function isUnlocked(){
     if(memUnlocked) return true;
