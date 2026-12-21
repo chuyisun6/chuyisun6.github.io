@@ -143,14 +143,26 @@ const projs=all('.proj')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const narrow=matchMedia('(max-width: 800px)')
 
-// Expanding border transition from clicked .projBox -> native a.click()
+// Expanding border transition (or shrink-to-frame password gate when locked) from clicked .projBox -> native a.click()
 let navTimer=0
 all('a.more').forEach(a=>{
  a.addEventListener('click',e=>{
   if(a.dataset.go==='1'){delete a.dataset.go;return}
-  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduced.matches)return
-  e.preventDefault()
+  if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
   const box=a.closest('.projBox')
+  if(window.ChuyiGate&&!window.ChuyiGate.isUnlocked()){
+   e.preventDefault()
+   const proj=a.closest('.proj')
+   const title=(proj&&proj.querySelector('.projHead h2')&&proj.querySelector('.projHead h2').textContent.trim())||'Case Study'
+   window.ChuyiGate.openFromBox({
+    box,
+    title,
+    onUnlock:()=>{a.dataset.go='1';a.click()}
+   })
+   return
+  }
+  if(reduced.matches)return
+  e.preventDefault()
   if(expandOverlay&&box){
    const r=box.getBoundingClientRect()
    expandOverlay.style.transition='none'
@@ -167,7 +179,7 @@ all('a.more').forEach(a=>{
   navTimer=setTimeout(()=>{a.dataset.go='1';a.click()},380)
  })
 })
-addEventListener('pageshow',()=>{clearTimeout(navTimer);document.body.classList.remove('expanding');if(expandOverlay)expandOverlay.style.opacity='0';all('a.more').forEach(a=>delete a.dataset.go)})
+addEventListener('pageshow',()=>{clearTimeout(navTimer);document.body.classList.remove('expanding','pw-open');if(expandOverlay)expandOverlay.style.opacity='0';all('a.more').forEach(a=>delete a.dataset.go)})
 
 // Responsive proportional scaling for Mobile Design System bubbles & Home App hero
 const gsbVp=$('#gsbVp'),gsbCanvas=$('#gsbCanvas')
