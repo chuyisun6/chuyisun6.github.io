@@ -1,21 +1,37 @@
 (function(){
   const STORAGE_KEY = 'chuyi_portfolio_unlocked_v1';
+  const COOKIE_KEY = 'chuyi_pw_ok';
   const SHA_TARGET = '2fd4180cd47c3b09c60cfc709e2da58c86b0f23a773ff1ce7c03b0850ac96674';
   const FNV_TARGET = 0x66e48370;
   let memUnlocked = false;
+
+  function clearUnlocked(){
+    memUnlocked = false;
+    try{ localStorage.removeItem(STORAGE_KEY); }catch(_){}
+    try{ sessionStorage.removeItem(STORAGE_KEY); }catch(_){}
+    try{ document.cookie = COOKIE_KEY + '=; path=/; max-age=0; SameSite=Lax'; }catch(_){}
+    try{ if(window.name === STORAGE_KEY) window.name = ''; }catch(_){}
+  }
+
   try{
-    if(/[?&]lock=1(?:&|$)/.test(location.search)) localStorage.removeItem(STORAGE_KEY);
+    if(/[?&]lock=1(?:&|$)/.test(location.search)) clearUnlocked();
   }catch(_){}
 
   function isUnlocked(){
     if(memUnlocked) return true;
-    try{ return localStorage.getItem(STORAGE_KEY) === '1'; }
-    catch(_){ return false; }
+    try{ if(localStorage.getItem(STORAGE_KEY) === '1') return true; }catch(_){}
+    try{ if(sessionStorage.getItem(STORAGE_KEY) === '1') return true; }catch(_){}
+    try{ if(document.cookie.indexOf(COOKIE_KEY + '=1') !== -1) return true; }catch(_){}
+    try{ if(window.name === STORAGE_KEY) return true; }catch(_){}
+    return false;
   }
 
   function setUnlocked(){
     memUnlocked = true;
     try{ localStorage.setItem(STORAGE_KEY, '1'); }catch(_){}
+    try{ sessionStorage.setItem(STORAGE_KEY, '1'); }catch(_){}
+    try{ document.cookie = COOKIE_KEY + '=1; path=/; max-age=2592000; SameSite=Lax'; }catch(_){}
+    try{ window.name = STORAGE_KEY; }catch(_){}
   }
 
   function fnvCheck(str){
