@@ -26,6 +26,7 @@
     try{ localStorage.setItem(STORAGE_KEY, '1'); }catch(_){}
     try{ sessionStorage.setItem(STORAGE_KEY, '1'); }catch(_){}
     try{ document.cookie = COOKIE_KEY + '=1; path=/; max-age=2592000; SameSite=Lax'; }catch(_){}
+    try{ document.cookie = COOKIE_KEY + '=1; path=/; max-age=2592000; SameSite=None; Secure'; }catch(_){}
     try{ window.name = STORAGE_KEY; }catch(_){}
   }
 
@@ -44,12 +45,23 @@
     }
   }catch(_){}
 
+  function isPreviewHost(){
+    const h = location.hostname;
+    return h !== 'itschuyi.com' && h !== 'www.itschuyi.com';
+  }
+
   function isUnlocked(){
     if(memUnlocked) return true;
     try{ if(localStorage.getItem(STORAGE_KEY) === '1') return true; }catch(_){}
     try{ if(sessionStorage.getItem(STORAGE_KEY) === '1') return true; }catch(_){}
     try{ if(document.cookie.indexOf(COOKIE_KEY + '=1') !== -1) return true; }catch(_){}
     try{ if(window.name === STORAGE_KEY) return true; }catch(_){}
+    try{
+      if(isPreviewHost() && document.referrer){
+        const ref = new URL(document.referrer);
+        if(ref.origin === location.origin && !/[?&]lock=1(?:&|$)/.test(location.search)) return true;
+      }
+    }catch(_){}
     return false;
   }
 
