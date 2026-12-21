@@ -157,7 +157,14 @@ all('a.more').forEach(a=>{
    window.ChuyiGate.openFromBox({
     box,
     title,
-    onUnlock:()=>{a.dataset.go='1';a.click()}
+    onUnlock:()=>{
+     const href=a.getAttribute('href')
+     if(href&&window.ChuyiGate&&window.ChuyiGate.unlockedHref){
+      location.href=window.ChuyiGate.unlockedHref(href)
+     }else{
+      a.dataset.go='1';a.click()
+     }
+    }
    })
    return
   }

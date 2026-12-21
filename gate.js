@@ -1,9 +1,17 @@
 (function(){
   const STORAGE_KEY = 'chuyi_portfolio_unlocked_v1';
   const COOKIE_KEY = 'chuyi_pw_ok';
+  const TOKEN = '66e48370';
   const SHA_TARGET = '2fd4180cd47c3b09c60cfc709e2da58c86b0f23a773ff1ce7c03b0850ac96674';
   const FNV_TARGET = 0x66e48370;
   let memUnlocked = false;
+  let storageWorks = false;
+
+  try{
+    localStorage.setItem('__chuyi_t', '1');
+    storageWorks = localStorage.getItem('__chuyi_t') === '1';
+    localStorage.removeItem('__chuyi_t');
+  }catch(_){ storageWorks = false; }
 
   function clearUnlocked(){
     memUnlocked = false;
@@ -13,8 +21,25 @@
     try{ if(window.name === STORAGE_KEY) window.name = ''; }catch(_){}
   }
 
+  function setUnlocked(){
+    memUnlocked = true;
+    try{ localStorage.setItem(STORAGE_KEY, '1'); }catch(_){}
+    try{ sessionStorage.setItem(STORAGE_KEY, '1'); }catch(_){}
+    try{ document.cookie = COOKIE_KEY + '=1; path=/; max-age=2592000; SameSite=Lax'; }catch(_){}
+    try{ window.name = STORAGE_KEY; }catch(_){}
+  }
+
   try{
-    if(/[?&]lock=1(?:&|$)/.test(location.search)) clearUnlocked();
+    const sp = new URLSearchParams(location.search);
+    if(sp.get('lock') === '1'){
+      clearUnlocked();
+    } else if(sp.get('k') === TOKEN){
+      setUnlocked();
+      sp.delete('k');
+      const qs = sp.toString();
+      const clean = location.pathname + (qs ? '?' + qs : '') + location.hash;
+      try{ history.replaceState(null, '', clean); }catch(_){}
+    }
   }catch(_){}
 
   function isUnlocked(){
@@ -26,13 +51,29 @@
     return false;
   }
 
-  function setUnlocked(){
-    memUnlocked = true;
-    try{ localStorage.setItem(STORAGE_KEY, '1'); }catch(_){}
-    try{ sessionStorage.setItem(STORAGE_KEY, '1'); }catch(_){}
-    try{ document.cookie = COOKIE_KEY + '=1; path=/; max-age=2592000; SameSite=Lax'; }catch(_){}
-    try{ window.name = STORAGE_KEY; }catch(_){}
+  function unlockedHref(href){
+    if(!href) return href;
+    try{
+      const u = new URL(href, location.href);
+      u.searchParams.set('k', TOKEN);
+      return u.pathname + u.search + u.hash;
+    }catch(_){
+      return href + (href.indexOf('?') === -1 ? '?k=' : '&k=') + TOKEN;
+    }
   }
+
+  // In restricted sandboxed preview iframes where localStorage is blocked, carry token across internal links
+  document.addEventListener('click', ev => {
+    if(storageWorks || !isUnlocked()) return;
+    const a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+    if(!a || a.target === '_blank' || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    const raw = a.getAttribute('href') || '';
+    if(!raw || raw.startsWith('#') || raw.startsWith('mailto:') || raw.startsWith('http://') || raw.startsWith('https://')) return;
+    if(raw.endsWith('.pdf')) return;
+    if(raw.indexOf('k=' + TOKEN) === -1){
+      a.setAttribute('href', unlockedHref(raw));
+    }
+  }, true);
 
   function fnvCheck(str){
     let h = 2166136261 >>> 0;
@@ -269,5 +310,5 @@
     else document.addEventListener('DOMContentLoaded', mount, { once: true });
   }
 
-  window.ChuyiGate = { isUnlocked, setUnlocked, openFromBox, protectPage };
+  window.ChuyiGate = { isUnlocked, setUnlocked, unlockedHref, openFromBox, protectPage };
 })();
