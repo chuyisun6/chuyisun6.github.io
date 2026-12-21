@@ -31,13 +31,15 @@
 
   try{
     const sp = new URLSearchParams(location.search);
+    const hashHasToken = location.hash === '#k=' + TOKEN;
     if(sp.get('lock') === '1'){
       clearUnlocked();
-    } else if(sp.get('k') === TOKEN){
+    } else if(sp.get('k') === TOKEN || hashHasToken){
       setUnlocked();
       sp.delete('k');
       const qs = sp.toString();
-      const clean = location.pathname + (qs ? '?' + qs : '') + location.hash;
+      const cleanHash = hashHasToken ? '' : location.hash;
+      const clean = location.pathname + (qs ? '?' + qs : '') + cleanHash;
       try{ history.replaceState(null, '', clean); }catch(_){}
     }
   }catch(_){}
@@ -56,14 +58,14 @@
     if(href.indexOf('k=' + TOKEN) !== -1) return href;
     const hashIdx = href.indexOf('#');
     const base = hashIdx === -1 ? href : href.slice(0, hashIdx);
-    const hash = hashIdx === -1 ? '' : href.slice(hashIdx);
+    const hash = hashIdx === -1 ? ('#k=' + TOKEN) : href.slice(hashIdx);
     const sep = base.indexOf('?') === -1 ? '?' : '&';
     return base + sep + 'k=' + TOKEN + hash;
   }
 
-  // In restricted sandboxed preview iframes where localStorage is blocked, carry token across internal links
+  // Carry unlock token across internal navigation links so sandboxed preview iframes never re-prompt
   document.addEventListener('click', ev => {
-    if(storageWorks || !isUnlocked()) return;
+    if(!isUnlocked()) return;
     const a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
     if(!a || a.target === '_blank' || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
     const raw = a.getAttribute('href') || '';
