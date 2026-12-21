@@ -373,8 +373,8 @@ main nav{justify-content:safe center;font-size:13px}main>nav+section{padding-top
 
 /* 04 Implementation — Option 1 Dual-Phone Synced Visual QA GIF */
 .vqaFig{margin-top:clamp(22px,2.8vw,36px)}
-.vqaStage{position:relative;border-radius:clamp(16px,1.8vw,28px);padding:clamp(32px,4.2vw,54px) clamp(20px,3.6vw,48px) clamp(24px,3vw,36px);background:#edf2f8;transition:background .75s var(--ease-editions);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.2vw,26px);user-select:none}
-.vqaStage.is-dark{background:#101b2b}
+.vqaStage{position:relative;border-radius:clamp(16px,1.8vw,28px);padding:clamp(32px,4.2vw,54px) clamp(20px,3.6vw,48px) clamp(24px,3vw,36px);background:linear-gradient(180deg,#f3f6fb 0%,#e8eff9 100%);transition:background .75s var(--ease-editions);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(18px,2.2vw,26px);user-select:none}
+.vqaStage.is-dark{background:linear-gradient(160deg,#112140 0%,#091327 100%)}
 .vqaPhones{width:100%;display:flex;justify-content:center;align-items:flex-start;gap:clamp(16px,3.6vw,48px)}
 .vqaPhone{position:relative;width:min(40%,312px);aspect-ratio:540/1171;border-radius:clamp(24px,3.2vw,42px);overflow:hidden;background:#ffffff;border:clamp(4px,.6vw,7px) solid rgba(255,255,255,.52);box-shadow:0 24px 52px rgba(16,27,43,.12);transition:border-color .75s var(--ease-editions),box-shadow .75s var(--ease-editions),background .75s var(--ease-editions),transform .42s var(--ease);flex-shrink:0}
 .vqaStage.is-dark .vqaPhone{background:#000000;border-color:rgba(255,255,255,.11);box-shadow:0 28px 60px rgba(0,0,0,.42)}
@@ -400,7 +400,7 @@ main nav{justify-content:safe center;font-size:13px}main>nav+section{padding-top
 @media(max-width:520px){.outcomeKpis{grid-template-columns:1fr;gap:18px}.outcomeKpi{border-left:0;border-top:1px solid #dfe4ec;padding:14px 0 0}.outcomeKpi:first-child{border-top:0;padding-top:0}}
 
 .dsOverviewFig{margin-top:clamp(28px,3.6vw,48px)}
-.dsOverviewVp{position:relative;width:100%;aspect-ratio:16/10;border-radius:clamp(16px,1.8vw,28px);overflow:hidden;isolation:isolate;background:radial-gradient(circle at 18% 20%,#ffffff 0%,transparent 54%),radial-gradient(circle at 84% 80%,#c8dcf3 0%,transparent 58%),linear-gradient(135deg,#f6f9fd 0%,#e6effa 52%,#d4e3f5 100%);user-select:none}
+.dsOverviewVp{position:relative;width:100%;aspect-ratio:16/10;border-radius:clamp(16px,1.8vw,28px);overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 64% 68% at 16% 24%,#4378db 0%,transparent 64%),radial-gradient(ellipse 58% 66% at 86% 80%,#0e275c 0%,transparent 66%),linear-gradient(135deg,#2559bd 0%,#1b4ea7 50%,#113478 100%);user-select:none}
 .dsOverviewCanvas{position:absolute;top:0;left:0;width:1280px;height:800px;transform-origin:0 0;transform:scale(var(--ds-scale,1));overflow:hidden;font-family:"Goldman Sans","Helvetica Neue",Arial,sans-serif;color:#11151d}
 .dsBoard{position:absolute;top:-114px;left:-74px;width:1520px;display:grid;grid-template-columns:286px 334px 312px 334px;gap:22px;transform:perspective(1900px) rotateX(20deg) rotateZ(-19deg) scale(1.09);transform-origin:center center}
 .dsCol{display:flex;flex-direction:column;gap:22px}
@@ -408,8 +408,8 @@ main nav{justify-content:safe center;font-size:13px}main>nav+section{padding-top
 .dsCol2{margin-top:-108px}
 .dsCol3{margin-top:-32px}
 .dsCol4{margin-top:34px}
-.dsCard{border-radius:22px;padding:20px;background:rgba(255,255,255,.72);backdrop-filter:blur(34px) saturate(1.22);-webkit-backdrop-filter:blur(34px) saturate(1.22);border:1px solid rgba(255,255,255,.68);box-shadow:0 14px 36px rgba(16,32,58,.09);transition:transform .34s var(--ease),box-shadow .34s var(--ease);box-sizing:border-box}
-.dsCard:hover{transform:translate3d(0,-9px,0);box-shadow:0 22px 46px rgba(16,32,58,.14)}
+.dsCard{border-radius:22px;padding:20px;background:rgba(255,255,255,.84);backdrop-filter:blur(34px) saturate(1.26);-webkit-backdrop-filter:blur(34px) saturate(1.26);border:1px solid rgba(255,255,255,.78);box-shadow:0 18px 42px rgba(7,20,52,.22);transition:transform .34s var(--ease),box-shadow .34s var(--ease);box-sizing:border-box}
+.dsCard:hover{transform:translate3d(0,-9px,0);box-shadow:0 24px 52px rgba(7,20,52,.30)}
 .dsGlassCtrl{background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.65);box-shadow:0 6px 16px rgba(16,32,58,.06)}
 /* Col 1 */
 .dsNavMiniCard{display:flex;align-items:center;justify-content:space-between;padding:18px 20px}
