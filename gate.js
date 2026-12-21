@@ -69,7 +69,7 @@
           '</div>' +
           '<div class="pwErr" role="alert" aria-live="polite"></div>' +
         '</form>' +
-        '<div class="pwFoot">Need access? <a href="mailto:chuyisun6@gmail.com">chuyisun6@gmail.com</a></div>' +
+        '<div class="pwFoot">Need access? <a href="mailto:chuyisun6@gmail.com">Contact me</a></div>' +
       '</div>'
     );
   }
