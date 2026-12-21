@@ -160,10 +160,9 @@ all('a.more').forEach(a=>{
     onUnlock:()=>{
      const href=a.getAttribute('href')
      if(href&&window.ChuyiGate&&window.ChuyiGate.unlockedHref){
-      location.href=window.ChuyiGate.unlockedHref(href)
-     }else{
-      a.dataset.go='1';a.click()
+      a.setAttribute('href',window.ChuyiGate.unlockedHref(href))
      }
+     a.dataset.go='1';a.click()
     }
    })
    return

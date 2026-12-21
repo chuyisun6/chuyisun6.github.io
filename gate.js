@@ -53,13 +53,12 @@
 
   function unlockedHref(href){
     if(!href) return href;
-    try{
-      const u = new URL(href, location.href);
-      u.searchParams.set('k', TOKEN);
-      return u.pathname + u.search + u.hash;
-    }catch(_){
-      return href + (href.indexOf('?') === -1 ? '?k=' : '&k=') + TOKEN;
-    }
+    if(href.indexOf('k=' + TOKEN) !== -1) return href;
+    const hashIdx = href.indexOf('#');
+    const base = hashIdx === -1 ? href : href.slice(0, hashIdx);
+    const hash = hashIdx === -1 ? '' : href.slice(hashIdx);
+    const sep = base.indexOf('?') === -1 ? '?' : '&';
+    return base + sep + 'k=' + TOKEN + hash;
   }
 
   // In restricted sandboxed preview iframes where localStorage is blocked, carry token across internal links
@@ -293,6 +292,7 @@
           submitBtn.textContent = 'Unlocked ✓';
           setTimeout(() => {
             document.documentElement.classList.remove('pw-locked');
+            try{ window.dispatchEvent(new Event('resize')); }catch(_){}
             gate.classList.add('is-leaving');
             setTimeout(() => gate.remove(), 420);
           }, 160);
