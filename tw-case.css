@@ -1,0 +1,1640 @@
+@font-face{font-family:"Poppins";src:url("reel/Poppins_400Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Poppins";src:url("reel/Poppins_700Bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+
+/* =========================================================
+   TOTAL WIRELESS — INLINE INTERACTIVE HERO (Zero iframe!)
+   ========================================================= */
+.twhVp{
+  position:relative;
+  width:100%;
+  aspect-ratio:1160/680;
+  border-radius:clamp(14px,1.7vw,22px);
+  overflow:hidden;
+  background:#051daa;
+  isolation:isolate;
+  contain:layout style paint;
+  user-select:none;
+}
+.twhStage,.twhStage *{box-sizing:border-box}
+.twhStage{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:1160px;
+  height:680px;
+  transform-origin:center center;
+  transform:translate(-50%,-50%) scale(var(--s,1));
+  background:#051daa;
+  font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:#1b2036;
+  overflow:hidden;
+  opacity:0;
+  transition:opacity .32s ease;
+  --navy:#0b1138;
+  --ink:#1b2036;
+  --muted:#5c6278;
+  --line:#dde1ec;
+  --teal:#52c3b0;
+  --teal-bar:#4cd4be;
+  --teal-text:#237f72;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-soft:cubic-bezier(.22,1,.36,1);
+}
+.twhStage.is-ready{opacity:1}
+
+/* 3-Layer Depth Floating White Speech Bubbles (GPU-composited 60fps, zero font-swap jump) */
+.twhBubbles{position:absolute;inset:0;z-index:4;pointer-events:none}
+.twhBub{
+  position:absolute;
+  left:var(--x);
+  top:var(--y);
+  z-index:var(--z,4);
+  transform:translate3d(-50%,-50%,0) scale(var(--sc,1));
+  background:rgba(255,255,255,var(--bg-a,.66));
+  border:1px solid rgba(255,255,255,var(--bd-a,.72));
+  color:rgba(11,17,56,var(--tx-a,.88));
+  font:500 12.5px/1.3 "Poppins",sans-serif;
+  padding:11px 18px;
+  border-radius:20px 20px 4px 20px;
+  box-shadow:0 14px 34px rgba(5,16,88,var(--sh-a,.16));
+  filter:blur(var(--blur,0px));
+  white-space:nowrap;
+  opacity:0;
+  will-change:transform,opacity;
+  transition:transform .72s var(--ease),opacity .52s var(--ease);
+}
+.twhStage.is-ready .twhBub{
+  animation:
+    twhBubIn .82s var(--ease) var(--delay,0ms) forwards,
+    twhBubDrift calc(var(--dur,6.8s) * .56) ease-in-out calc(var(--delay,0ms) + 820ms) infinite alternate;
+}
+.twhBub.rightSide{border-radius:20px 20px 20px 4px}
+@keyframes twhBubIn{
+  0%{opacity:0;transform:translate3d(-50%,calc(-50% + 16px),0) scale(calc(var(--sc,1) * .9))}
+  100%{opacity:var(--op,.66);transform:translate3d(-50%,-50%,0) scale(var(--sc,1))}
+}
+@keyframes twhBubDrift{
+  0%{translate:0 0}
+  50%{translate:4px calc(var(--dy,-9px) * 1.15)}
+  100%{translate:-3px calc(var(--dy,-9px) * 2.1)}
+}
+.twhStage.absorbing .twhBub,
+.twhStage.split .twhBub{
+  animation:none !important;
+  opacity:0 !important;
+  transform:translate3d(calc(-50% + var(--ax,0px)),calc(-50% + var(--ay,0px)),0) scale(.28) !important;
+}
+.twhStage.absorbing .twhBub.heroReq{
+  transform:translate3d(calc(-50% + var(--ax,340px)),calc(-50% + var(--ay,-140px)),0) scale(.72) !important;
+  transition-duration:.56s;
+}
+
+/* Split Workspace Layer */
+.twhInner{
+  position:relative;
+  z-index:8;
+  width:100%;
+  height:100%;
+  padding:34px 28px;
+  transform:scale(.85);
+  transform-origin:center center;
+}
+.twhPlp{
+  position:absolute;
+  left:28px;
+  top:34px;
+  bottom:-180px;
+  width:calc(100% - 28px - 28px - 344px - 20px);
+  background:#ffffff;
+  border-radius:20px 20px 0 0;
+  box-shadow:0 16px 42px rgba(11,17,56,.12);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  opacity:0;
+  pointer-events:none;
+  will-change:transform,opacity;
+  transform:translate3d(-34px,0,0) scale(.975);
+  transition:opacity .74s var(--ease),transform .82s var(--ease);
+}
+.twhStage.split .twhPlp{opacity:1;pointer-events:auto;transform:translate3d(0,0,0) scale(1)}
+.twhScroll{flex:1;overflow:hidden;padding:20px 24px 22px}
+.twhTools{display:flex;align-items:flex-start;gap:20px;padding-bottom:15px;border-bottom:1px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.twhToolCol{display:flex;flex-direction:column;gap:6px}
+.twhToolCol.sep{padding-left:20px;border-left:1px solid var(--line)}
+.twhToolCol b{font-size:10.5px;font-weight:700;color:var(--navy)}
+.twhToolOpts{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.twhToolOpts label{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink)}
+.twhToolOpts input{width:13px;height:13px;accent-color:var(--navy);pointer-events:none;margin:0}
+.twhCatalog{display:grid;grid-template-columns:148px 1fr;gap:22px;align-items:start}
+.twhFacetTop{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.twhFacetTop h3{font-size:14.5px;font-weight:700;color:var(--navy);margin:0}
+.twhLink{border:0;background:none;color:var(--navy);font:400 11px/1 "Poppins",sans-serif;text-decoration:underline;text-underline-offset:2px}
+.twhFacetRow{border-bottom:1px solid #eceef4;padding:9px 0;display:flex;align-items:flex-start;justify-content:space-between;font-size:12px;font-weight:400;color:var(--navy)}
+.twhFacetRow:last-child{border-bottom:0}
+.twhFacetRow small{display:block;font-size:10px;color:#8a90a2;margin-top:2px}
+.twhFacetRow svg{width:13px;height:13px;stroke:#1d2238;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0;margin-top:3px}
+.twhChipsBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;min-height:28px}
+.twhChip{border:1.25px solid var(--navy);background:#e7f7f4;color:var(--navy);font:400 11.5px/1 "Poppins",sans-serif;padding:6px 11px;border-radius:8px;display:inline-flex;align-items:center;gap:7px;animation:twhChipIn .54s var(--ease) var(--cd,0ms) both}
+@keyframes twhChipIn{from{opacity:0;transform:translate3d(0,-8px,0) scale(.92)}to{opacity:1;transform:none}}
+.twhResCount{font-size:10.5px;color:#82889a;margin-bottom:13px}
+.twhGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.twhProd{display:flex;flex-direction:column;animation:twhCardIn .68s var(--ease) var(--d,0ms) both;transition:opacity .45s var(--ease)}
+.twhProd.dimmed{opacity:.58}
+@keyframes twhCardIn{from{opacity:0;transform:translate3d(0,22px,0) scale(.975)}to{opacity:1;transform:none}}
+.twhImgBox{position:relative;background:#f7f7f9;border-radius:12px;height:186px;display:flex;align-items:center;justify-content:center;padding:36px 16px 12px;margin-bottom:10px;overflow:hidden;border:1.5px solid transparent;transition:border-color .45s var(--ease),box-shadow .45s var(--ease)}
+.twhProd.best .twhImgBox{border-color:var(--teal);box-shadow:0 10px 26px rgba(82,195,176,.26)}
+.twhDealPill{position:absolute;top:8px;left:8px;right:8px;z-index:2;background:var(--teal-bar);color:var(--navy);font-size:10px;font-weight:700;text-align:center;padding:4px 8px;border-radius:999px}
+.twhImgBox img{max-height:130px;max-width:86%;object-fit:contain;mix-blend-mode:multiply;display:block}
+.twhMetaRow{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.twh5g{background:#e9eef8;color:var(--navy);font-size:9.5px;font-weight:700;padding:2px 6px;border-radius:4px}
+.twhStar{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--navy)}
+.twhBrand{font-size:10.5px;font-weight:700;color:var(--navy)}
+.twhTitle{font-size:15.5px;font-weight:400;color:var(--navy);margin:1px 0 8px;letter-spacing:-.01em}
+.twhFrom{font-size:9.5px;color:#82889a}
+.twhPrice{font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.02em;line-height:1.15;margin-bottom:8px}
+.twhPrice del{font-size:12px;font-weight:400;color:#686e80;margin-left:5px}
+.twhSwatches{display:flex;align-items:center;justify-content:space-between}
+.twhDots{display:flex;gap:6px}
+.twhDots i{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:block}
+.twhCmpLbl{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;color:#52586a}
+.twhCmpLbl input{accent-color:var(--navy);pointer-events:none;margin:0}
+.twhSkel{display:flex;flex-direction:column;gap:10px}
+.twhSkel div{background:linear-gradient(90deg,#e7f0ef 25%,#f1f7f6 50%,#e7f0ef 75%);background-size:200% 100%;animation:twhShim 1.15s infinite;border-radius:4px}
+.twhSkel .skImg{height:186px;border-radius:12px}
+.twhSkel .skSm{height:11px;width:28%}
+.twhSkel .skLn{height:14px;width:96%}
+@keyframes twhShim{to{background-position:-200% 0}}
+
+/* Floating AI Assistant Card */
+.twhAiCard{
+  position:absolute;
+  top:34px;
+  bottom:34px;
+  width:344px;
+  left:408px;
+  background:#ffffff;
+  border-radius:20px;
+  box-shadow:0 28px 66px rgba(11,17,56,.22),0 0 0 1px rgba(11,17,56,.05);
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+  cursor:pointer;
+  will-change:transform;
+  animation:twhFloat 5.2s ease-in-out infinite alternate;
+  transition:transform .86s var(--ease),box-shadow .6s var(--ease);
+}
+.twhStage.absorbing .twhAiCard{animation:none;transform:translate3d(0,0,0) scale(1.015)}
+.twhStage.split .twhAiCard{animation:none;cursor:default;transform:translate3d(380px,0,0) scale(1);box-shadow:0 16px 42px rgba(11,17,56,.12)}
+@keyframes twhFloat{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,-9px,0)}}
+
+.twhHotspot{
+  position:absolute;
+  left:50%;
+  top:52%;
+  transform:translate(-50%,-50%);
+  z-index:20;
+  width:38px;
+  height:38px;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  transition:opacity .28s var(--ease),transform .28s var(--ease);
+}
+.twhHotspot .ring{position:absolute;inset:-14px;border-radius:50%;border:2px solid rgba(11,17,56,.42);animation:twhPulse 2.2s var(--ease-soft) infinite}
+.twhHotspot .ring.r2{animation-delay:.75s;border-color:rgba(68,197,174,.82)}
+.twhHotspot .dot{width:14px;height:14px;border-radius:50%;background:var(--navy);border:2.5px solid #ffffff;box-shadow:0 4px 16px rgba(11,17,56,.34)}
+@keyframes twhPulse{0%{transform:scale(.42);opacity:.92}78%{transform:scale(1.85);opacity:0}100%{transform:scale(1.85);opacity:0}}
+.twhStage.active .twhHotspot{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+
+.twhAiHd{position:relative;z-index:3;padding:18px 20px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;background:linear-gradient(180deg,#ffffff 74%,rgba(255,255,255,0) 100%)}
+.twhAiBrand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--teal-text)}
+.twhAiClose{font-size:18px;color:#7a8092;padding:2px 6px}
+.twhChat{flex:1;overflow-y:auto;padding:4px 20px 12px;display:flex;flex-direction:column;gap:12px}
+.twhMsg{font-size:13px;line-height:1.45;color:var(--navy);animation:twhRise .62s var(--ease) var(--md,0ms) both}
+.twhMsg.bold{font-weight:700;font-size:13.5px}
+@keyframes twhRise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+.twhBubble{align-self:flex-end;background:var(--navy);color:#ffffff;padding:10px 16px;border-radius:16px 16px 4px 16px;font-size:12.5px;font-weight:400;display:inline-flex;align-items:center;gap:14px;animation:twhPop .64s var(--ease) both}
+@keyframes twhPop{from{opacity:0;transform:translate3d(-16px,-6px,0) scale(.92)}to{opacity:1;transform:none}}
+.twhBubble .chg{color:#ffffff;font:400 11.5px/1 "Poppins",sans-serif;text-decoration:underline;text-underline-offset:2px;opacity:.92}
+.twhChoice{width:100%;text-align:left;border:1.25px solid #d5dae7;background:#ffffff;border-radius:12px;padding:12px 13px;display:flex;align-items:center;gap:11px;transition:border-color .24s var(--ease),background .24s var(--ease),transform .24s var(--ease);animation:twhRise .64s var(--ease) var(--cd,0ms) both}
+.twhChoice.on{border-color:var(--navy);background:#f5f7ff}
+.twhChoice i{width:16px;height:16px;border-radius:4px;border:1.5px solid #42485c;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:700;flex-shrink:0;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.twhChoice.on i{background:var(--navy);border-color:var(--navy);color:#ffffff}
+.twhChoice b{display:block;font-size:12.5px;font-weight:700;color:var(--navy)}
+.twhChoice small{display:block;font-size:11px;font-weight:400;color:#4f5568;margin-top:2px}
+.twhActBtn{width:100%;border:0;background:var(--navy);color:#ffffff;font:700 12.5px/1 "Poppins",sans-serif;padding:12px 16px;border-radius:999px;text-align:center;transition:background .22s var(--ease),transform .22s var(--ease);animation:twhRise .52s var(--ease) both}
+.twhActBtn.pressed{transform:scale(.95);background:#242b64}
+.twhSpark{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal-text)}
+.twhSpark span{display:inline-block;animation:twhSp .9s ease-in-out infinite alternate}
+@keyframes twhSp{from{transform:scale(.75);opacity:.4}to{transform:scale(1.2);opacity:1}}
+.twhFitCard{background:#ffffff;border:1px solid #d5dae7;border-radius:12px;padding:14px 16px;animation:twhRise .68s var(--ease) 260ms both}
+.twhFitCard h4{font-size:13px;font-weight:700;color:var(--navy);margin:0 0 8px;display:flex;align-items:center;gap:6px}
+.twhFitCard ul{padding-left:16px;margin:0;font-size:11.5px;line-height:1.65;color:#1b2036}
+.twhFitCard li{margin-bottom:2px;animation:twhRise .52s var(--ease) both}
+.twhFitCard li:nth-child(1){animation-delay:400ms}
+.twhFitCard li:nth-child(2){animation-delay:520ms}
+.twhFitCard li:nth-child(3){animation-delay:640ms}
+.twhFollowSlot{flex:1;display:flex;flex-direction:column}
+.twhFollow{flex:1;display:flex;flex-direction:column;gap:12px;margin-top:2px}
+.twhFollow .twhMsg{animation:twhRise .62s var(--ease) 0ms both}
+.twhFollowBtns{margin-top:auto;padding-top:10px;padding-bottom:2px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.twhFollowRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.twhDarkBtn{border:0;background:var(--navy);color:#ffffff;font:700 11px/1 "Poppins",sans-serif;padding:10px 15px;border-radius:7px;animation:twhFromIn .76s var(--ease) var(--bd,120ms) both}
+@keyframes twhFromIn{0%{opacity:0;transform:translate3d(0,44px,0) scale(.94)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+.twhForm{padding:12px 18px 14px;display:grid;grid-template-columns:1fr 34px;gap:8px;align-items:center;flex-shrink:0}
+.twhInputWrap{position:relative;display:flex;align-items:center;height:42px;border:1.25px solid #cfd5e3;border-radius:10px;padding:0 34px 0 13px;font:400 12px/1 "Poppins",sans-serif;color:#7a8092}
+.twhInputWrap svg{position:absolute;right:10px;width:15px;height:15px;stroke:#5d6478;stroke-width:1.6;fill:none}
+.twhSend{width:34px;height:34px;border-radius:50%;border:0;background:#35385c;display:grid;place-items:center}
+.twhSend svg{width:17px;height:17px;stroke:#ffffff;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:miter}
+.twhForm small{grid-column:1/-1;font-size:9.5px;color:#5f6578;text-align:center}
+
+/* =========================================================
+   TOTAL WIRELESS — ARCHITECTURAL WIREFRAME + MINT AI FOCUS
+   ========================================================= */
+.twcVp{
+  position:relative;
+  width:100%;
+  aspect-ratio:1160/570;
+  border-radius:clamp(14px,1.7vw,22px);
+  overflow:hidden;
+  background:#080d1f;
+  border:0;
+  isolation:isolate;
+  contain:layout style paint;
+  user-select:none;
+  pointer-events:none;
+}
+.twcStage,.twcStage *{box-sizing:border-box}
+.twcStage{
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:1160px;
+  height:570px;
+  transform-origin:center center;
+  transform:translate(-50%,-50%) scale(var(--cs,1));
+  background:radial-gradient(circle at 20% 18%,rgba(5,29,170,.045) 0%,transparent 54%),radial-gradient(circle at 84% 82%,rgba(68,197,174,.06) 0%,transparent 52%),#edf1f9;
+  font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:#1b2036;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:36px 44px;
+  --navy:#0b1138;
+  --wire:#dfe4ef;
+  --wire-fill:#f4f6fb;
+  --wire-bar:#e4e8f2;
+  --mint-bg:#e2f7f2;
+  --mint-bd:#4cd4be;
+  --mint-ink:#1c7468;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+.twcHelpPill.is-tap,.twcMobTip.is-tap{
+  background:#4cd4be!important;
+  color:#080d1f!important;
+  transform:scale(.95);
+  box-shadow:0 0 0 4px rgba(76,212,190,.32);
+}
+.twcRow{width:100%;display:flex;align-items:center;justify-content:center;gap:30px}
+
+/* Shared wireframe schematic bar */
+.wfLine{height:8px;border-radius:99px;background:var(--wire-bar)}
+.wfLine.sm{height:6px;opacity:.75}
+.wfLine.dk{background:#cfd6e6}
+
+/* LEFT: DESKTOP WIREFRAME WINDOW */
+.twcDesk{
+  width:760px;
+  height:476px;
+  border-radius:16px;
+  overflow:hidden;
+  background:#ffffff;
+  border:1px solid #dde2ee;
+  box-shadow:0 20px 48px rgba(11,17,56,.08);
+  display:flex;
+  flex-direction:column;
+  flex-shrink:0;
+}
+.twcDNav{
+  height:44px;
+  padding:0 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--wire);
+  background:#ffffff;
+  flex-shrink:0;
+}
+.twcDNavL{display:flex;align-items:center;gap:14px}
+.twcWfLogo{width:44px;height:16px;border-radius:99px;background:#e4e8f2}
+.twcWfNavs{display:flex;gap:10px}
+.twcWfNavs span{width:34px;height:7px;border-radius:99px;background:#eceff6}
+.twcDNavR{display:flex;align-items:center;gap:12px}
+.twcHelpPill{
+  all:unset;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:6px;
+  border:1.25px solid var(--mint-bd);
+  background:var(--mint-bg);
+  color:var(--mint-ink);
+  font:600 10px/1 "Poppins",sans-serif;
+  padding:6px 12px;border-radius:999px;white-space:nowrap;cursor:pointer;
+  transition:opacity .35s var(--ease),transform .35s var(--ease),background .2s;
+}
+.twcHelpPill:hover{background:#d2f3eb}
+.twcStage.ai-on .twcHelpPill{opacity:0;pointer-events:none;transform:scale(.92)}
+
+.twcDMain{
+  flex:1;
+  min-height:0;
+  padding:18px 20px 20px;
+  display:grid;
+  grid-template-columns:1fr 0px;
+  gap:0;
+  transition:grid-template-columns .74s var(--ease),gap .74s var(--ease);
+}
+.twcStage.ai-on .twcDMain{
+  grid-template-columns:1fr 244px;
+  gap:16px;
+}
+
+/* Wireframe Catalog Area */
+.twcDCat{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  overflow:hidden;
+}
+.twcDHead{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:14px;
+}
+.twcDHead b{font-size:13.5px;font-weight:700;color:var(--navy);letter-spacing:-.01em}
+.twcTagRow{display:flex;gap:6px}
+.twcMintChip{
+  border:1px solid var(--mint-bd);background:var(--mint-bg);color:var(--mint-ink);
+  font:600 9px/1 "Poppins",sans-serif;padding:4px 8px;border-radius:6px;
+  opacity:0;transform:translateY(-4px) scale(.92);
+  transition:opacity .45s var(--ease) .15s,transform .45s var(--ease) .15s;
+}
+.twcStage.ai-on .twcMintChip{opacity:1;transform:none}
+
+.twcDBody{
+  flex:1;min-height:0;
+  display:grid;grid-template-columns:108px 1fr;gap:16px;
+}
+.twcDFac{
+  border-right:1px solid var(--wire);
+  padding-right:14px;
+  display:flex;flex-direction:column;gap:12px;
+}
+.twcDFacLbl{font-size:10px;font-weight:700;color:#7c8499;letter-spacing:.02em;text-transform:uppercase}
+.twcDFRow{display:flex;flex-direction:column;gap:5px;padding-bottom:10px;border-bottom:1px solid #f0f2f8}
+
+.twcDGrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+  align-content:start;
+}
+.twcStage.ai-on .twcDGrid{grid-template-columns:repeat(2,1fr)}
+.twcStage.ai-on .twcWfCard.extra{display:none}
+.twcWfCard{
+  border:1px solid var(--wire);
+  background:#ffffff;
+  border-radius:11px;
+  padding:9px;
+  display:flex;flex-direction:column;gap:7px;
+  transition:border-color .45s var(--ease),background .45s var(--ease);
+}
+.twcStage.ai-on .twcWfCard.match{
+  border-color:var(--mint-bd);
+  background:#f7fdfb;
+}
+.twcWfThumb{
+  height:92px;
+  border-radius:7px;
+  background:var(--wire-fill);
+  border:1px dashed #d6dce9;
+  display:grid;place-items:center;
+}
+.twcStage.ai-on .twcWfCard.match .twcWfThumb{
+  background:var(--mint-bg);
+  border-color:rgba(76,212,190,.55);
+}
+.twcWfPhoneGlyph{
+  width:24px;height:42px;border-radius:5px;
+  border:1.5px solid #c3cbdc;background:#ffffff;
+}
+.twcStage.ai-on .twcWfCard.match .twcWfPhoneGlyph{border-color:var(--mint-bd)}
+
+/* DESKTOP PALE MINT AI ASSISTANT SIDE PANEL (Focal Point!) */
+.twcDAi{
+  background:var(--mint-bg);
+  border:1.5px solid var(--mint-bd);
+  border-radius:14px;
+  display:flex;flex-direction:column;
+  overflow:hidden;
+  opacity:0;
+  will-change:transform,opacity;
+  transform:translate3d(26px,0,0);
+  transition:opacity .52s var(--ease) .08s,transform .72s var(--ease);
+}
+.twcStage.ai-on .twcDAi{opacity:1;transform:none}
+.twcAiHd{
+  padding:12px 14px 10px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid rgba(76,212,190,.35);
+}
+.twcAiBrand{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:var(--mint-ink)}
+.twcAiTag{font-size:8.5px;font-weight:600;color:var(--mint-ink);background:rgba(255,255,255,.78);padding:3px 7px;border-radius:999px}
+.twcAiBody{flex:1;padding:12px 13px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.twcAiBub{
+  align-self:flex-end;
+  background:var(--navy);color:#ffffff;
+  font-size:9.5px;font-weight:500;
+  padding:7px 11px;border-radius:12px 12px 3px 12px;
+}
+.twcAiBlock{
+  background:rgba(255,255,255,.86);
+  border:1px solid rgba(76,212,190,.42);
+  border-radius:9px;
+  padding:9px 10px;
+  display:flex;flex-direction:column;gap:6px;
+}
+.twcAiBlock.on{
+  background:#ffffff;
+  border-color:var(--navy);
+}
+.twcAiBlock b{font-size:9.5px;font-weight:700;color:var(--navy)}
+.twcAiBlock .wfLine{background:#dce7e4;height:6px}
+.twcAiFoot{
+  padding:9px 12px 11px;
+  display:grid;grid-template-columns:1fr 24px;gap:6px;align-items:center;
+  border-top:1px solid rgba(76,212,190,.32);
+}
+.twcAiInp{height:28px;background:#ffffff;border:1px solid rgba(76,212,190,.55);border-radius:8px;padding:0 9px;display:flex;align-items:center;font-size:8.5px;color:#6c7d7a}
+.twcAiSend{width:24px;height:24px;border-radius:50%;background:var(--navy);display:grid;place-items:center}
+.twcAiSend svg{width:11px;height:11px;stroke:#fff;stroke-width:1.8;fill:none}
+
+/* RIGHT: MOBILE WIREFRAME PHONE + PALE MINT EXPANDABLE BOTTOM SHEET */
+.twcMobFrame{
+  width:252px;
+  height:476px;
+  border-radius:36px;
+  padding:8px;
+  background:rgba(255,255,255,.68);
+  border:1.5px solid #d8deec;
+  box-shadow:0 20px 48px rgba(11,17,56,.10);
+  flex-shrink:0;
+}
+.twcMobScr{
+  position:relative;
+  width:100%;height:100%;
+  border-radius:28px;
+  overflow:hidden;
+  background:#ffffff;
+  display:flex;flex-direction:column;
+}
+.twcMobNav{
+  height:46px;padding:12px 14px 6px;
+  display:flex;align-items:center;justify-content:space-between;
+  border-bottom:1px solid var(--wire);
+  background:#ffffff;
+}
+.twcMobHamb{width:14px;display:flex;flex-direction:column;gap:2.5px}
+.twcMobHamb i{display:block;height:1.5px;background:#8c94a8;border-radius:99px}
+.twcMobLogoWf{width:38px;height:14px;border-radius:99px;background:#e4e8f2}
+.twcMobIcons{display:flex;gap:6px}
+.twcMobIcons i{width:11px;height:11px;border-radius:50%;border:1.4px solid #8c94a8;display:block}
+
+/* Right-docked Mint AI Entry Tab directly under Mobile header hairline */
+.twcMobStageTop{position:relative;padding:28px 14px 10px;border-bottom:1px solid var(--wire)}
+.twcMobTip{
+  position:absolute;right:0;top:0;z-index:4;
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--mint-bg);
+  border-left:1.25px solid var(--mint-bd);
+  border-bottom:1.25px solid var(--mint-bd);
+  color:var(--mint-ink);
+  font-size:8px;font-weight:700;line-height:1;
+  padding:6px 10px 6px 9px;
+  border-radius:0 0 0 12px;
+  cursor:pointer;
+  transition:opacity .35s var(--ease),transform .35s var(--ease);
+}
+.twcStage.ai-on .twcMobTip{opacity:0;transform:translateX(14px);pointer-events:none}
+.twcMobStageTop b{font-size:12.5px;font-weight:700;color:var(--navy)}
+
+.twcMobList{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.twcMobCard{
+  border:1px solid var(--wire);border-radius:10px;padding:9px;
+  display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:center;
+}
+.twcMobTh{height:58px;border-radius:6px;background:var(--wire-fill);border:1px dashed #d6dce9;display:grid;place-items:center}
+.twcMobTh i{width:18px;height:30px;border-radius:4px;border:1.4px solid #c3cbdc;background:#ffffff;display:block}
+.twcMobLines{display:flex;flex-direction:column;gap:6px}
+
+/* Mobile Scrim + Pale Mint Expandable Bottom Sheet */
+.twcScrim{
+  position:absolute;inset:0;
+  background:rgba(11,17,56,.14);
+  opacity:0;pointer-events:none;
+  transition:opacity .52s var(--ease);
+  z-index:6;
+}
+.twcStage.ai-on .twcScrim{opacity:1}
+.twcSheet{
+  position:absolute;left:0;right:0;bottom:0;height:68%;
+  background:var(--mint-bg);
+  border-top:1.5px solid var(--mint-bd);
+  border-radius:18px 18px 0 0;
+  box-shadow:0 -12px 32px rgba(11,17,56,.14);
+  z-index:8;
+  display:flex;flex-direction:column;
+  will-change:transform;
+  transform:translate3d(0,104%,0);
+  transition:transform .74s var(--ease);
+}
+.twcStage.ai-on .twcSheet{transform:translate3d(0,0,0)}
+.twcGrab{width:34px;height:3.5px;border-radius:99px;background:rgba(28,116,104,.35);margin:7px auto 2px;flex-shrink:0}
+
+/* Bottom Segmented Toggle — matches Mobile Design System hover zoom-in */
+.twcTogWrap{
+  display:inline-flex;align-items:center;background:#ffffff;padding:4px;border-radius:999px;
+  border:1px solid rgba(11,17,56,.08);box-shadow:0 5px 18px #2239530f;gap:2px;
+  transform:scale(1);will-change:transform;
+  transition:transform .38s cubic-bezier(.16,1,.3,1),box-shadow .38s cubic-bezier(.16,1,.3,1);
+}
+.twcVp:hover .twcTogWrap{
+  transform:scale(1.055);
+  box-shadow:0 10px 26px #22395318;
+  transition:transform .2s cubic-bezier(.16,1,.3,1),box-shadow .2s cubic-bezier(.16,1,.3,1);
+}
+.twcTogBtn{all:unset;box-sizing:border-box;color:#101b2b;font:600 13px/1 "Poppins",sans-serif;padding:10px 20px;border-radius:999px;cursor:pointer;transition:background .28s cubic-bezier(.16,1,.3,1),color .28s cubic-bezier(.16,1,.3,1),transform .12s cubic-bezier(.16,1,.3,1)}
+.twcTogBtn:hover:not([aria-pressed="true"]){background:#eef2f7;color:#0b1138}
+.twcTogBtn:active{transform:translateY(1px)}
+.twcTogBtn[aria-pressed="true"]{background:#0b1138;color:#ffffff;box-shadow:0 4px 14px rgba(11,17,56,.22)}
+
+/* =========================================================
+   TOTAL WIRELESS — KEEPING SHOPPERS IN CONTROL (#twFltVp)
+   Left: 3 vertical tabs + 1-line explanations inside Cobalt
+   Right: Real Total Wireless hi-fi webpage (scaled, right/bottom cropped)
+   ========================================================= */
+.twfVp{
+  position:relative;
+  width:100%;
+  aspect-ratio:1160/640;
+  border-radius:clamp(14px,1.7vw,22px);
+  overflow:hidden;
+  background:#0b1138;
+  contain:layout style paint;
+  font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:#0d0f1a;
+  user-select:none;
+}
+.twfVp *,.twfVp *::before,.twfVp *::after{box-sizing:border-box}
+.twfStage{
+  position:absolute;
+  top:0;left:0;
+  width:1160px;
+  height:640px;
+  transform-origin:0 0;
+  transform:scale(var(--fs,1));
+  background:
+    radial-gradient(ellipse 68% 64% at 84% 22%,rgba(82,195,176,.22) 0%,transparent 62%),
+    linear-gradient(152deg,#141e58 0%,#0b1138 56%,#070b26 100%);
+}
+
+/* LEFT COLUMN: 3 interactive tabs with 1-sentence explanations */
+.twfNavCol{
+  position:absolute;
+  left:48px;
+  top:50%;
+  transform:translateY(-50%);
+  width:312px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  z-index:4;
+}
+.twfTab{
+  all:unset;
+  box-sizing:border-box;
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  padding:18px 20px;
+  border-radius:16px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.15);
+  color:#ffffff;
+  cursor:pointer;
+  transition:transform .26s cubic-bezier(.16,1,.3,1),background .26s cubic-bezier(.16,1,.3,1),border-color .26s cubic-bezier(.16,1,.3,1),box-shadow .26s cubic-bezier(.16,1,.3,1);
+}
+.twfTab:hover:not([aria-pressed="true"]){
+  background:rgba(255,255,255,.14);
+  border-color:rgba(255,255,255,.28);
+  transform:translateX(3px);
+}
+.twfTab[aria-pressed="true"]{
+  background:#ffffff;
+  border-color:#ffffff;
+  color:#0b1138;
+  box-shadow:0 16px 36px rgba(3,10,64,.26);
+  transform:scale(1.02);
+}
+.twfVp:hover .twfTab[aria-pressed="true"]{
+  transform:scale(1.038);
+}
+.twfTabTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+}
+.twfTabTop b{
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:-.015em;
+  line-height:1.2;
+}
+.twfTabDot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:rgba(255,255,255,.28);
+  flex-shrink:0;
+  transition:background .24s ease,transform .24s ease;
+}
+.twfTab[aria-pressed="true"] .twfTabDot{
+  background:#26d4b5;
+  transform:scale(1.15);
+}
+.twfTabDesc{
+  font-size:12px;
+  line-height:1.48;
+  font-weight:400;
+  color:rgba(255,255,255,.78);
+}
+.twfTab[aria-pressed="true"] .twfTabDesc{
+  color:#4c5368;
+}
+
+/* RIGHT COLUMN: Real Total Wireless hi-fi webpage (scaled slightly down, cropped on right & bottom) */
+.twfWebClip{
+  position:absolute;
+  top:78px;
+  left:406px;
+  right:0;
+  bottom:0;
+  border-radius:20px 0 0 0;
+  overflow:hidden;
+  background:#ffffff;
+  box-shadow:-12px -4px 40px rgba(3,10,64,.26);
+}
+.twfWeb{
+  width:950px;
+  height:700px;
+  transform-origin:0 0;
+  transform:scale(.82);
+  display:flex;
+  flex-direction:column;
+  background:#52c3b0;
+  color:#1c2135;
+}
+
+/* Real Total Wireless Utility Strip */
+.twfUtil{
+  height:30px;
+  background:#f4f5f8;
+  border-bottom:1px solid #eceef4;
+  padding:0 36px;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:16px;
+  font-size:10px;
+  color:#3d4354;
+  flex-shrink:0;
+}
+.twfUtil span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.twfUtil svg{width:12px;height:12px;stroke:#3d4354;stroke-width:1.6;fill:none}
+.twfUtil u{text-underline-offset:2px}
+
+/* Real Total Wireless White Nav Bar */
+.twfNavBar{
+  height:52px;
+  background:#ffffff;
+  padding:0 44px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-shrink:0;
+}
+.twfNavLeft{display:flex;align-items:center;gap:24px}
+.twfLogoImg{height:34px;width:auto;display:block}
+.twfNavLinks{display:flex;align-items:center;gap:22px;font-size:12px;font-weight:700;color:#161a32}
+.twfNavLinks span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.twfNavLinks svg{width:12px;height:12px;stroke:#1d2238;stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
+
+/* Real Total Wireless Teal Wave Canvas */
+.twfTeal{
+  flex:1;
+  min-height:0;
+  position:relative;
+  overflow:hidden;
+  background:#52c3b0;
+  padding:22px 0 0 44px;
+  display:flex;
+  flex-direction:column;
+}
+.twfTeal::before{
+  content:"";
+  position:absolute;
+  width:820px;height:820px;
+  left:-160px;top:120px;
+  border-radius:50%;
+  border:46px solid rgba(176,238,227,.34);
+  box-shadow:0 0 0 96px rgba(176,238,227,.16);
+  pointer-events:none;
+}
+.twfShopH1{
+  position:relative;z-index:2;
+  font-size:24px;
+  font-weight:700;
+  letter-spacing:-.025em;
+  color:#0b1138;
+  margin-bottom:16px;
+  flex-shrink:0;
+}
+
+/* Real White Catalog Card extending flush right & bottom */
+.twfCardShell{
+  position:relative;z-index:2;
+  flex:1;
+  min-height:0;
+  background:#ffffff;
+  border-radius:20px 0 0 0;
+  padding:26px 36px 0 32px;
+  display:flex;
+  flex-direction:column;
+  overflow:hidden;
+}
+
+/* Real Sort By | Top filter bar */
+.twfTools{
+  display:flex;
+  align-items:flex-start;
+  gap:22px;
+  padding-bottom:14px;
+  border-bottom:1px solid #e5e7ef;
+  margin-bottom:18px;
+  flex-shrink:0;
+}
+.twfToolCol{display:flex;flex-direction:column;gap:6px}
+.twfToolCol.sep{padding-left:20px;border-left:1px solid #e5e7ef}
+.twfToolCol b{font-size:10.5px;font-weight:700;color:#0b1138}
+.twfToolOpts{display:flex;align-items:center;gap:14px}
+.twfRad,.twfTopChk{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#1c2135}
+.twfRad i{width:13px;height:13px;border-radius:50%;border:1.4px solid #6b7285;display:inline-block;position:relative}
+.twfRad.on i{border-color:#0b1138}
+.twfRad.on i::after{content:"";position:absolute;inset:2.5px;border-radius:50%;background:#0b1138}
+.twfTopChk i{
+  width:13px;height:13px;border-radius:3px;border:1.4px solid #6b7285;
+  display:grid;place-items:center;font-style:normal;font-size:9px;font-weight:700;color:transparent;
+  transition:background .2s ease,border-color .2s ease,color .2s ease;
+}
+.twfTopChk.on i{background:#0b1138;border-color:#0b1138;color:#ffffff}
+
+/* All filters + Right main column */
+.twfCatalog{
+  flex:1;
+  min-height:0;
+  display:grid;
+  grid-template-columns:152px 1fr;
+  gap:26px;
+}
+.twfSide{display:flex;flex-direction:column}
+.twfSideTop{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:10px}
+.twfSideTop h3{font-size:14.5px;font-weight:700;color:#0b1138;margin:0}
+.twfSideTop span{font-size:10.5px;color:#0b1138;text-decoration:underline;text-underline-offset:2px}
+.twfSideRow{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  padding:9px 0;border-bottom:1px solid #eceef4;
+}
+.twfSideRow:last-child{border-bottom:0}
+.twfSideRow b{display:block;font-size:11.5px;font-weight:400;color:#0b1138}
+.twfSideRow small{display:block;font-size:9.5px;color:#8a90a2;margin-top:2px}
+.twfSideRow svg{width:12px;height:12px;stroke:#1d2238;stroke-width:1.25;fill:none;margin-top:3px;flex-shrink:0}
+
+/* Right Main Area — Dynamic Filter Control Zone + Real Hi-Fi Phone Grid */
+.twfMain{display:flex;flex-direction:column;min-width:0}
+.twfAiZone{display:flex;flex-direction:column;gap:9px;margin-bottom:8px}
+
+.twfBanner{
+  display:flex;align-items:center;gap:9px;
+  padding:10px 14px;
+  border:1.8px solid #26d4b5;
+  background:#f4fdfb;
+  border-radius:8px;
+  font-size:11.5px;line-height:1.4;color:#0b1138;font-weight:500;
+  animation:twfFadeUp .36s cubic-bezier(.16,1,.3,1) both;
+}
+.twfBanner b{font-weight:700;color:#0b1138}
+.twfBanner svg{flex-shrink:0}
+@keyframes twfFadeUp{from{opacity:0;transform:translate3d(0,6px,0)}to{opacity:1;transform:none}}
+
+.twfChipBar{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px}
+.twfChips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+
+.twfChip{
+  all:unset;box-sizing:border-box;
+  display:inline-flex;align-items:center;gap:7px;
+  font-family:"Poppins",sans-serif;font-size:11.5px;font-weight:600;
+  cursor:pointer;
+  transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+  animation:twfFadeUp .34s cubic-bezier(.16,1,.3,1) both;
+}
+.twfChip.mint{
+  height:31px;padding:0 11px;border-radius:8px;
+  background:#e7f7f4;border:1.3px solid #0b1138;color:#0b1138;
+}
+.twfChip.mint:hover{background:#d4f3ec;transform:translateY(-1px)}
+.twfChip.conflict{box-shadow:0 0 0 2.5px rgba(38,212,181,.6)}
+.twfChipX{all:unset;display:inline-flex;align-items:center;justify-content:center;width:12px;height:12px;opacity:.85}
+.twfChipX svg{width:10px;height:10px;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;fill:none}
+
+.twfClear{
+  all:unset;box-sizing:border-box;
+  font-family:"Poppins",sans-serif;font-size:11px;font-weight:600;
+  color:#0b1138;text-decoration:underline;text-underline-offset:2px;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;
+}
+.twfClear:hover{color:#051daa}
+.twfClearedHint{font-size:11px;color:#676d7e;font-style:italic}
+.twfCount{font-size:10.5px;color:#82889a;margin-bottom:12px}
+
+/* Real Hi-Fi Total Wireless Product Cards */
+.twfProdGrid{
+  display:grid;
+  grid-template-columns:repeat(3,216px);
+  gap:16px;
+}
+.twfProd{display:flex;flex-direction:column;animation:twfFadeUp .4s cubic-bezier(.16,1,.3,1) both}
+.twfImgBox{
+  position:relative;
+  background:#f7f7f9;
+  border-radius:12px;
+  height:166px;
+  display:flex;align-items:center;justify-content:center;
+  padding:30px 14px 10px;
+  margin-bottom:8px;
+  overflow:hidden;
+}
+.twfDealPill{
+  position:absolute;top:8px;left:8px;right:8px;
+  background:#52c8b6;color:#0b1138;
+  font-size:9.5px;font-weight:700;text-align:center;
+  padding:4px 8px;border-radius:999px;
+}
+.twfImgBox img{max-height:118px;max-width:86%;object-fit:contain;mix-blend-mode:multiply}
+.twfMetaRow{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
+.twf5g{background:#e9eef8;color:#0b1138;font-size:9px;font-weight:700;padding:2px 6px;border-radius:4px}
+.twfStar{font-size:10px;font-weight:700;color:#0b1138}
+.twfPBrand{font-size:10px;font-weight:700;color:#0b1138}
+.twfPName{font-size:14.5px;font-weight:400;color:#0b1138;margin:1px 0 6px;letter-spacing:-.01em}
+.twfFrom{font-size:9px;color:#82889a}
+.twfPrice{font-size:18px;font-weight:700;color:#0b1138;line-height:1.15;margin-bottom:7px}
+.twfPrice del{font-size:11px;font-weight:400;color:#686e80;margin-left:5px}
+.twfSwatches{display:flex;align-items:center;justify-content:space-between}
+.twfDots{display:flex;gap:5px}
+.twfDots i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:block}
+.twfCmp{font-size:10px;color:#52586a}
+
+/* Empty state recovery card (Tab 3) — spans full width flush to Clear filters */
+.twfEmpty{
+  width:100%;
+  border:1.5px dashed #b9c3d8;
+  border-radius:12px;
+  background:#fafbfd;
+  padding:36px 28px;
+  display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;
+  animation:twfFadeUp .38s cubic-bezier(.16,1,.3,1) both;
+}
+.twfEmptyTitle{font-size:15px;font-weight:700;color:#0b1138}
+.twfEmptySub{font-size:11.5px;color:#52586c;max-width:380px;line-height:1.5}
+.twfRecBtn{
+  all:unset;box-sizing:border-box;margin-top:4px;
+  font-family:"Poppins",sans-serif;font-size:11.5px;font-weight:600;
+  background:#0b1138;color:#ffffff;padding:9px 18px;border-radius:999px;cursor:pointer;
+  transition:transform .2s ease,background .2s ease;
+}
+.twfRecBtn:hover{background:#051daa;transform:translateY(-1px)}
+
+/* Mobile Grid Exploration showcase (Deep Petrol-Navy jewel frame + flush cropped white sheet) */
+.twGridStage{
+  display:block;
+  width:100%;
+  background:
+    radial-gradient(ellipse 72% 52% at 18% 0%,rgba(82,195,176,.30) 0%,transparent 62%),
+    linear-gradient(155deg,#133f4c 0%,#0c233f 58%,#08142b 100%);
+  border-radius:clamp(14px,1.7vw,22px);
+  padding:5.2% 4.6% 0;
+  overflow:hidden;
+  box-shadow:none;
+}
+.twGridSheet{
+  display:block;
+  width:100%;
+  background:#ffffff;
+  border-radius:clamp(12px,1.4vw,20px) clamp(12px,1.4vw,20px) 0 0;
+  padding:0;
+  overflow:hidden;
+}
+.twGridSheet img{
+  display:block;
+  width:100%;
+  height:auto;
+  transition:transform .5s cubic-bezier(.16,1,.3,1);
+}
+.twGridStage:hover .twGridSheet img{
+  transform:scale(1.015);
+}
+
+/* =========================================================
+   TOTAL WIRELESS — WEB & MOBILE PRODUCT OFFER CARDS (#twOfferVp)
+   Exact Figma 1:1 cards, zero tabs, gentle hover zoom-in
+   ========================================================= */
+.twOfferVp{
+  position:relative;
+  width:100%;
+  background:linear-gradient(155deg,#eef8f6 0%,#e1f2ef 100%);
+  border-radius:clamp(14px,1.7vw,22px);
+  padding:clamp(38px,5vw,60px) clamp(24px,4vw,52px);
+  overflow:hidden;
+  box-shadow:none;
+  font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:#0b1138;
+}
+.twOfferVp *,.twOfferVp *::before,.twOfferVp *::after{box-sizing:border-box}
+.twOfferInner{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:clamp(28px,5vw,68px);
+  flex-wrap:wrap;
+  transition:transform .46s cubic-bezier(.16,1,.3,1);
+  will-change:transform;
+}
+.twOfferVp:hover .twOfferInner{
+  transform:scale(1.032);
+}
+.twOfferCol{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+}
+.twOfferCap{
+  font-size:11.5px;
+  font-weight:600;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:#3b6b64;
+}
+.twOfferPill{
+  background:#5bc6b4;
+  color:#0b1138;
+  font-size:11.5px;
+  font-weight:700;
+  text-align:center;
+  padding:5.5px 12px;
+  border-radius:999px;
+  line-height:1.1;
+}
+
+/* Desktop (Web) Card */
+.twCardWeb{
+  width:308px;
+  background:#ffffff;
+  border-radius:18px;
+  padding:18px 20px 22px;
+  box-shadow:0 14px 36px rgba(11,17,56,.07);
+}
+.twCwImgBox{
+  background:#f7f7f8;
+  border-radius:12px;
+  padding:10px 12px 14px;
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:10px;
+}
+.twCwImgBox img{
+  height:184px;
+  width:auto;
+  max-width:86%;
+  margin:0 auto;
+  object-fit:contain;
+  mix-blend-mode:multiply;
+  display:block;
+}
+.twCwMeta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:12px;
+}
+.twCwBadges{display:flex;align-items:center;gap:6px}
+.twCwBadges span{
+  background:#e6f5f3;
+  color:#0b1138;
+  font-size:10.5px;
+  font-weight:700;
+  padding:3px 9px;
+  border-radius:5px;
+  line-height:1.2;
+}
+.twCwRate{
+  font-size:11.5px;
+  font-weight:600;
+  color:#0b1138;
+}
+.twCwBrand{
+  font-size:11.5px;
+  font-weight:700;
+  color:#0b1138;
+  margin-top:10px;
+}
+.twCwName{
+  font-size:20px;
+  font-weight:500;
+  color:#0b1138;
+  letter-spacing:-.015em;
+  line-height:1.2;
+  margin-top:2px;
+}
+.twCwFrom{
+  font-size:10.5px;
+  color:#4f5568;
+  margin-top:20px;
+}
+.twCwPrice{
+  display:flex;
+  align-items:baseline;
+  gap:7px;
+  margin-top:1px;
+}
+.twCwPrice b{
+  font-size:24px;
+  font-weight:800;
+  color:#0b1138;
+  letter-spacing:-.02em;
+  line-height:1.1;
+}
+.twCwPrice del{
+  font-size:17px;
+  font-weight:400;
+  color:#2b3044;
+}
+.twOfferSwatches{
+  display:flex;
+  align-items:center;
+  gap:11px;
+  margin-top:13px;
+}
+.twOfferSwatches i{
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  border:1px solid transparent;
+  display:block;
+}
+.twOfferSwatches.sm{
+  gap:9px;
+  margin-top:10px;
+  justify-content:center;
+}
+.twOfferSwatches.sm i{
+  width:12.5px;
+  height:12.5px;
+}
+.twCwStorage{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-top:13px;
+  font-size:12px;
+  font-weight:500;
+  color:#0b1138;
+}
+.twCwStorage i{
+  width:1px;
+  height:12px;
+  background:#d4d8e2;
+  display:block;
+}
+.twOfferCmp{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin-top:13px;
+  font-size:12.5px;
+  color:#0b1138;
+}
+.twOfferChk{
+  width:16px;
+  height:16px;
+  border:1.25px solid #2b3044;
+  border-radius:3px;
+  display:block;
+  flex-shrink:0;
+}
+
+/* Mobile Card */
+.twCardMob{
+  width:308px;
+  background:#ffffff;
+  border-radius:18px;
+  padding:14px 16px 18px;
+  box-shadow:0 14px 36px rgba(11,17,56,.07);
+}
+.twCmBody{
+  display:grid;
+  grid-template-columns:108px 1fr;
+  gap:16px;
+  align-items:start;
+  margin-top:12px;
+}
+.twCmImgBox{
+  background:#f7f7f8;
+  border-radius:10px;
+  padding:10px 8px;
+  display:grid;
+  place-items:center;
+}
+.twCmImgBox img{
+  height:92px;
+  width:auto;
+  max-width:90%;
+  object-fit:contain;
+  mix-blend-mode:multiply;
+  display:block;
+}
+.twCmRight .twCwBrand{margin-top:2px}
+.twCmName{
+  font-size:15px;
+  font-weight:500;
+  color:#0b1138;
+  letter-spacing:-.01em;
+  margin-top:2px;
+}
+.twCmPrice{
+  display:flex;
+  align-items:baseline;
+  gap:5px;
+  margin-top:1px;
+}
+.twCmPrice b{
+  font-size:16px;
+  font-weight:800;
+  color:#0b1138;
+}
+.twCmPrice del{
+  font-size:11.5px;
+  font-weight:400;
+  color:#52586c;
+}
+
+/* =========================================================
+   UNIFIED THEME: DARK LIQUID AURORA (Option C)
+   Obsidian #080d1f + Liquid Teal #38e8ca · Cobalt #5874ff · Violet #8c5cff
+   ========================================================= */
+body.tw{
+  --tw-aurora-a:
+    radial-gradient(circle at 16% 18%,rgba(56,232,202,.46) 0%,transparent 48%),
+    radial-gradient(circle at 88% 12%,rgba(88,116,255,.52) 0%,transparent 52%),
+    radial-gradient(circle at 70% 92%,rgba(140,92,255,.35) 0%,transparent 55%),
+    #080d1f;
+  --tw-aurora-b:
+    radial-gradient(circle at 84% 16%,rgba(56,232,202,.44) 0%,transparent 48%),
+    radial-gradient(circle at 14% 24%,rgba(88,116,255,.50) 0%,transparent 52%),
+    radial-gradient(circle at 38% 92%,rgba(140,92,255,.34) 0%,transparent 55%),
+    #080d1f;
+  --tw-aurora-soft:
+    radial-gradient(circle at 18% 18%,rgba(56,232,202,.38) 0%,transparent 52%),
+    radial-gradient(circle at 88% 82%,rgba(88,116,255,.42) 0%,transparent 54%),
+    #080d1f;
+}
+
+/* Hero (#twHeroVp) */
+body.tw .twhVp{background:#080d1f}
+body.tw .twhStage{background:var(--tw-aurora-a)}
+
+/* 01 The Challenge cards */
+body.tw .twChalMedia.dark,
+body.tw .twChalMedia.blue{background:var(--tw-aurora-soft)}
+
+/* 02 Guide the decision — Entry Points (transparent PNG stays legible on cool aurora-tinted ice stage) */
+body.tw .twEntryStage{
+  background:
+    radial-gradient(circle at 18% 20%,rgba(56,232,202,.14) 0%,transparent 50%),
+    radial-gradient(circle at 84% 18%,rgba(88,116,255,.12) 0%,transparent 52%),
+    #eef3fa;
+  border:1px solid rgba(8,13,31,.07);
+}
+
+/* 02 Guide the decision — Keeping the conversation in context (#twCtxVp) */
+body.tw .twcVp{background:#080d1f;border:0}
+body.tw .twcStage{background:var(--tw-aurora-b)}
+body.tw .twcDesk,
+body.tw .twcMob{border-color:rgba(255,255,255,.16);box-shadow:0 22px 54px rgba(2,5,18,.42)}
+body.tw .twcTogWrap{
+  background:rgba(255,255,255,.12);
+  border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 8px 24px rgba(2,5,18,.34);
+}
+body.tw .twcVp:hover .twcTogWrap{box-shadow:0 14px 32px rgba(2,5,18,.48)}
+body.tw .twcTogBtn{color:rgba(255,255,255,.84)}
+body.tw .twcTogBtn:hover:not([aria-pressed="true"]){background:rgba(255,255,255,.12);color:#ffffff}
+body.tw .twcTogBtn[aria-pressed="true"]{background:#ffffff;color:#080d1f;box-shadow:0 4px 14px rgba(2,5,18,.28)}
+
+/* 02 Guide the decision — Keeping shoppers in control (#twFltVp) */
+body.tw .twfVp{background:#080d1f}
+body.tw .twfStage{background:var(--tw-aurora-a)}
+
+/* 03 Clarify the catalog — Web & Mobile Offer Cards (#twOfferVp) */
+body.tw .twOfferVp{background:var(--tw-aurora-b);color:#ffffff}
+body.tw .twOfferCap{color:#9deee0;letter-spacing:.06em}
+body.tw .twCardWeb,
+body.tw .twCardMob{border-color:rgba(255,255,255,.16);box-shadow:0 22px 52px rgba(2,5,18,.44)}
+
+/* 03 Clarify the catalog — Mobile Grid Exploration (.twGridStage) */
+body.tw .twGridStage{background:var(--tw-aurora-a)}
+
+/* Keep all outer showcase blocks on Total Wireless flat & shadow-free */
+body.tw .twhVp,
+body.tw .twcVp,
+body.tw .twpVp,
+body.tw .twfVp,
+body.tw .twOfferVp,
+body.tw .twEntryStage,
+body.tw .twGridStage,
+body.tw .twOcVp,
+body.tw .studio,
+body.tw figure .board{box-shadow:none}
+
+/* =========================================================
+   04 OUTCOME — WEB-FIRST EDITORIAL OVERVIEW (#twOcVp)
+   Large Web Showcase on Left + Right-Cropped Mobile/AI Column on Right
+   Straight crisp grid, zero empty gaps, Dark Liquid Aurora backdrop
+   ========================================================= */
+figure.twOutcomeCollage{
+  width:100%;
+  max-width:none;
+  margin:clamp(22px,2.8vw,38px) 0 0;
+  border-radius:clamp(14px,1.7vw,26px);
+  overflow:hidden;
+  border:0;
+}
+.twOcVp{
+  position:relative;
+  width:100%;
+  aspect-ratio:1180/700;
+  overflow:hidden;
+  isolation:isolate;
+  background:#080d1f;
+  user-select:none;
+  font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:#0b1138;
+}
+.twOcCanvas,.twOcCanvas *{box-sizing:border-box}
+.twOcCanvas{
+  position:absolute;
+  top:0;left:0;
+  width:1180px;
+  height:700px;
+  transform-origin:0 0;
+  transform:scale(var(--ocs,1));
+  overflow:hidden;
+  background:var(--tw-aurora-a);
+}
+.twOcZoom{
+  width:100%;height:100%;
+  padding:64px 0 0 64px;
+  transition:transform .68s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.twOcVp:hover .twOcZoom{transform:scale(1.028)}
+
+/* Straight 2-column bento: generous 64px top/left frame, 42px gutters, asymmetric bottom-left breathing space */
+.twOcBento{
+  display:grid;
+  grid-template-columns:720px 392px;
+  gap:42px;
+  width:1154px; /* extends ~38px past right edge for clean editorial crop */
+  height:658px; /* extends cleanly past bottom edge */
+}
+.twOcLeft{
+  display:flex;
+  flex-direction:column;
+  gap:38px;
+  min-width:0;
+}
+.twOcRight{
+  display:flex;
+  flex-direction:column;
+  gap:38px;
+  min-width:0;
+}
+.twOcLeftBot{
+  display:grid;
+  grid-template-columns:1fr 186px;
+  gap:28px;
+  margin-left:118px; /* mirrors reference open negative space at bottom-left corner */
+  flex:1;
+  min-height:0;
+}
+
+/* Crisp white rounded showcase cards */
+.twOcCard{
+  background:#ffffff;
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 22px 52px rgba(2,5,18,.44),0 4px 12px rgba(2,5,18,.18);
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Top-Left Hero Desktop Web Window — 1:1 faithful to Figma */
+.twOcWebHero{
+  height:396px;
+  flex-shrink:0;
+}
+.twOcUtil{
+  height:20px;
+  background:#ffffff;
+  border-bottom:1px solid #f0f2f7;
+  padding:0 18px;
+  display:flex;align-items:center;justify-content:flex-end;gap:12px;
+  font-size:7px;color:#3d4354;text-decoration:underline;text-underline-offset:1.5px;
+}
+.twOcNavBar{
+  height:36px;padding:0 18px;
+  background:#ffffff;border-bottom:1px solid #eceef4;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:8.5px;font-weight:700;color:#0b1138;
+  flex-shrink:0;
+}
+.twOcLogo{height:20px;width:auto;display:block}
+.twOcNavLinks{display:flex;gap:12px;align-items:center}
+.twOcWebCanvas{
+  flex:1;min-height:0;
+  background:
+    radial-gradient(ellipse 68% 58% at 12% 108%,rgba(190,244,234,.55) 0%,rgba(190,244,234,.55) 48%,transparent 48.5%),
+    radial-gradient(ellipse 68% 58% at 96% 108%,rgba(190,244,234,.55) 0%,rgba(190,244,234,.55) 48%,transparent 48.5%),
+    #52c3b0;
+  padding:22px 36px 0;
+  display:flex;flex-direction:column;gap:14px;
+  overflow:hidden;
+}
+.twOcWebH1{font-size:16px;font-weight:700;color:#0b1138;letter-spacing:-.025em;line-height:1.1}
+.twOcWebSplit{
+  flex:1;min-height:0;
+  display:grid;
+  grid-template-columns:1fr 196px;
+  gap:12px;
+  align-items:stretch;
+}
+.twOcPlpSheet{
+  background:#ffffff;
+  border-radius:14px 14px 0 0;
+  padding:18px 20px 0;
+  display:flex;flex-direction:column;gap:9px;
+  overflow:hidden;
+}
+.twOcTopMeta{
+  display:flex;align-items:center;gap:14px;
+  padding-bottom:8px;border-bottom:1px solid #eceef5;
+  font-size:7.5px;color:#0b1138;
+}
+.twOcToolBlk{display:flex;flex-direction:column;gap:4px}
+.twOcToolBlk.sep{padding-left:12px;border-left:1px solid #e4e7f0}
+.twOcToolBlk b{font-size:7px;font-weight:700;color:#0b1138}
+.twOcOptsRow{display:flex;align-items:center;gap:8px}
+.twOcRad,.twOcChk{display:inline-flex;align-items:center;gap:3.5px;font-size:7.5px;color:#0b1138}
+.twOcRad i{width:9px;height:9px;border-radius:50%;border:1px solid #6b7285;display:inline-block;position:relative}
+.twOcRad.on i{border-color:#0b1138}
+.twOcRad.on i::after{content:"";position:absolute;inset:2px;border-radius:50%;background:#0b1138}
+.twOcChk i{width:9px;height:9px;border-radius:2px;border:1px solid #6b7285;display:grid;place-items:center;font-style:normal;font-size:6.5px;font-weight:700}
+.twOcChk.on i{background:#0b1138;border-color:#0b1138;color:#ffffff}
+
+.twOcPlpCols{
+  flex:1;min-height:0;
+  display:grid;
+  grid-template-columns:86px 1fr;
+  gap:12px;
+}
+.twOcSide{
+  padding-right:4px;
+  display:flex;flex-direction:column;gap:7px;
+  font-size:7.5px;color:#686e80;
+}
+.twOcSideTop{display:flex;align-items:center;justify-content:space-between;margin-bottom:2px}
+.twOcSideTop h4{margin:0;font-size:9.5px;font-weight:700;color:#0b1138}
+.twOcSideTop u{font-size:7px;color:#0b1138}
+.twOcSideRow{padding-bottom:6px;border-bottom:1px solid #eceef5}
+.twOcSideRow b{display:block;font-size:8px;font-weight:400;color:#0b1138}
+
+.twOcChips{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin-bottom:4px}
+.twOcChip{
+  background:#e7f7f4;border:1.1px solid #0b1138;color:#0b1138;
+  font-size:7.8px;font-weight:600;padding:2.5px 7px;border-radius:5px;
+}
+.twOcClr{font-size:7.5px;color:#0b1138;text-decoration:underline;font-weight:600;margin-left:2px}
+.twOcRes{font-size:7px;color:#7a8092;margin-bottom:6px}
+
+/* Borderless Figma Product Cards inside Hero Web */
+.twOcMiniProds{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.twOcMiniCard{display:flex;flex-direction:column;background:#ffffff}
+.twOcImgWell{
+  position:relative;background:#f7f7f7;border-radius:10px;
+  height:106px;display:flex;align-items:center;justify-content:center;
+  padding:22px 10px 8px;margin-bottom:6px;
+}
+.twOcImgWell img{max-height:76px;max-width:86%;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.03) brightness(1.015)}
+.twOcPill{
+  background:#5bc6b4;color:#0b1138;
+  font-size:7.5px;font-weight:700;text-align:center;
+  padding:3px 7px;border-radius:99px;line-height:1.1;
+}
+.twOcImgWell .twOcPill{position:absolute;top:6px;left:6px;right:6px}
+.twOcMetaRow{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.twOcTags{display:flex;gap:3px}
+.twOcTag{background:#e6f5f3;color:#0b1138;font-size:7px;font-weight:700;padding:1.5px 5px;border-radius:3px}
+.twOcStar{font-size:7.5px;font-weight:700;color:#0b1138}
+.twOcMobMeta b{display:block;font-size:7.8px;font-weight:700;color:#0b1138}
+.twOcMobMeta span{display:block;font-size:11px;font-weight:400;color:#0b1138;margin:0 0 3px}
+.twOcMobPrice{font-size:13px;font-weight:700;color:#0b1138;display:flex;align-items:baseline;gap:4px}
+.twOcMobPrice del{font-size:8.5px;font-weight:400;color:#666c7e}
+
+/* AI Assistant inside Top-Left Web Hero */
+.twOcAiPanel{
+  background:#ffffff;
+  border-radius:14px 14px 0 0;
+  padding:11px 12px 10px;
+  display:flex;flex-direction:column;gap:7px;
+  overflow:hidden;
+  box-shadow:0 8px 24px rgba(11,17,56,.08);
+}
+.twOcAiHd{display:flex;align-items:center;justify-content:space-between}
+.twOcAiBrand{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:700;color:#237f72}
+.twOcBub{
+  align-self:flex-end;background:#0b1138;color:#ffffff;
+  font-size:8.5px;padding:6px 10px;border-radius:10px 10px 3px 10px;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.twOcBub u{opacity:.88;font-size:8px}
+.twOcQ{font-size:9px;font-weight:700;line-height:1.32;color:#0b1138}
+.twOcOpt{
+  border:1px solid #d5dae7;border-radius:8px;padding:6px 8px;
+  display:flex;align-items:center;gap:7px;background:#ffffff;
+}
+.twOcOpt.on{border-color:#0b1138;background:#f5f7ff}
+.twOcOpt i{
+  width:11px;height:11px;border-radius:3px;border:1.2px solid #42485c;
+  display:grid;place-items:center;font-style:normal;font-size:7.5px;font-weight:700;flex-shrink:0;
+}
+.twOcOpt.on i{background:#0b1138;border-color:#0b1138;color:#ffffff}
+.twOcOpt b{display:block;font-size:8.2px;font-weight:700;color:#0b1138}
+.twOcOpt small{display:block;font-size:7px;color:#555b6e}
+.twOcInp{
+  margin-top:auto;
+  border:1px solid #cfd5e3;border-radius:7px;padding:5px 8px;
+  font-size:7.8px;color:#7a8092;display:flex;align-items:center;justify-content:space-between;
+}
+.twOcInp i{
+  width:17px;height:17px;border-radius:50%;background:#26294a;color:#ffffff;
+  font-style:normal;font-size:8.5px;display:grid;place-items:center;
+}
+
+/* Card 2 (Bottom-Left-1): Filter Close-Up */
+.twOcPad{padding:18px 20px;gap:10px}
+.twOcBanner{
+  background:#f4fdfb;border:1.2px solid #4cd4be;border-radius:10px;
+  padding:8px 11px;font-size:9.5px;line-height:1.38;color:#0b1138;
+  display:flex;align-items:center;gap:7px;
+}
+.twOcFltGrid{
+  display:grid;grid-template-columns:1fr 1fr;gap:12px;
+  padding-top:4px;border-top:1px solid #eceef5;
+}
+.twOcFltCol{display:flex;flex-direction:column;gap:6px}
+.twOcFltCol b{font-size:9px;font-weight:700;color:#0b1138}
+.twOcFltRow{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:5px 0;border-bottom:1px solid #f0f2f7;font-size:9px;color:#0b1138;
+}
+.twOcFltRow span{font-size:8px;color:#686e80}
+
+/* Card 3 (Bottom-Left-2): True Vertical Figma Web Product Card */
+.twOcProdFocus{
+  padding:13px 14px 0;
+  display:flex;
+  flex-direction:column;
+  height:100%;
+}
+.twOcOfferBox{
+  position:relative;background:#f7f7f8;border-radius:11px;
+  padding:24px 8px 8px;height:122px;margin-bottom:8px;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.twOcOfferBox .twOcPill{position:absolute;top:6px;left:6px;right:6px;font-size:7.5px;padding:3px 6px}
+.twOcOfferBox img{max-height:88px;max-width:86%;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.03) brightness(1.015)}
+.twOcDots{display:flex;gap:5px;margin:5px 0 4px}
+.twOcDots i{width:9px;height:9px;border-radius:50%;border:1px solid rgba(11,17,56,.18);display:block}
+.twOcCaps{font-size:8px;color:#0b1138;margin-bottom:5px}
+.twOcCmp{display:inline-flex;align-items:center;gap:5px;font-size:8.5px;color:#0b1138}
+.twOcCmp i{width:9.5px;height:9.5px;border:1.2px solid #6b7285;border-radius:2px;display:inline-block}
+
+/* Card 4 (Top-Right, cropped right): Full-Size AI Assistant Close-Up */
+.twOcAiHero{
+  height:396px;
+  flex-shrink:0;
+  padding:16px 20px 14px;
+  gap:9px;
+}
+.twOcAiHero .twOcAiBrand{font-size:14px;gap:7px}
+.twOcAiHero .twOcBub{font-size:10.5px;padding:8px 13px;border-radius:12px 12px 3px 12px}
+.twOcAiHero .twOcQ{font-size:11.5px;line-height:1.38}
+.twOcAiHero .twOcOpt{padding:10px 12px;border-radius:11px;gap:10px}
+.twOcAiHero .twOcOpt i{width:14px;height:14px;font-size:9px}
+.twOcAiHero .twOcOpt b{font-size:10.5px}
+.twOcAiHero .twOcOpt small{font-size:9px}
+.twOcAiHero .twOcInp{padding:8px 11px;border-radius:9px;font-size:10px}
+.twOcAiHero .twOcInp i{width:24px;height:24px;font-size:11px}
+.twOcBtn{
+  background:#0b1138;color:#ffffff;text-align:center;
+  font-size:10.5px;font-weight:700;padding:9px 14px;border-radius:99px;
+}
+
+/* Card 5 (Bottom-Right, cropped right & bottom): Authentic Mobile Version matching Figma Mobile Card */
+.twOcMobChrome{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:7px 14px 5px;background:#ffffff;font-size:8px;font-weight:700;color:#0b1138;
+}
+.twOcMobNav{
+  height:30px;padding:0 14px;background:#ffffff;border-bottom:1px solid #eceef4;
+  display:flex;align-items:center;justify-content:space-between;color:#0b1138;
+}
+.twOcMobNavL{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1}
+.twOcMobNavR{display:flex;align-items:center;gap:8px;font-size:10px}
+.twOcMobTeal{
+  position:relative;background:#52c3b0;
+  padding:14px 14px 10px;color:#0b1138;
+}
+.twOcMobTeal b{font-size:13.5px;font-weight:700;letter-spacing:-.02em;display:block}
+.twOcMobNeed{
+  position:absolute;top:0;right:40px;
+  background:#e6f5f3;border:1px solid #4cd4be;border-top:0;
+  color:#1c7468;font-size:7.2px;font-weight:700;padding:3px 8px;border-radius:0 0 8px 8px;
+}
+.twOcMobSub{
+  padding:7px 14px 6px;border-bottom:1px solid #eceef5;background:#ffffff;
+  display:flex;align-items:center;justify-content:space-between;font-size:8px;font-weight:700;color:#0b1138;
+}
+.twOcMobBody{padding:10px 14px 12px;display:flex;flex-direction:column;gap:9px;flex:1;background:#ffffff}
+.twOcMobOffer{
+  background:#ffffff;border:1px solid #e6e9f2;border-radius:12px;padding:9px 10px 10px;
+  display:flex;flex-direction:column;gap:8px;width:274px;
+}
+.twOcMobOfferGrid{display:grid;grid-template-columns:82px 1fr;gap:11px;align-items:start}
+.twOcMobLeftCol{display:flex;flex-direction:column;align-items:center;gap:6px}
+.twOcMobThumb{
+  width:82px;height:82px;background:#f7f7f8;border-radius:9px;
+  display:grid;place-items:center;padding:5px;
+}
+.twOcMobThumb img{max-height:70px;max-width:100%;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.03) brightness(1.015)}
+.twOcMobSw{display:flex;align-items:center;gap:5px}
+.twOcMobSw i{width:8.5px;height:8.5px;border-radius:50%;border:1px solid rgba(11,17,56,.16);display:block}
+.twOcMobRightCol{display:flex;flex-direction:column;padding-top:2px}
+.twOcMobRightCol b{font-size:8.5px;font-weight:700;color:#0b1138;line-height:1.2}
+.twOcMobRightCol .mName{font-size:11.5px;font-weight:400;color:#0b1138;margin:1px 0 6px;line-height:1.2}
+.twOcMobRightCol .mFrom{font-size:7.5px;color:#52586c;line-height:1.1}
+.twOcMobRightCol .mPrice{display:flex;align-items:baseline;gap:4px;margin:1px 0 6px}
+.twOcMobRightCol .mPrice strong{font-size:13.5px;font-weight:800;color:#0b1138}
+.twOcMobRightCol .mPrice del{font-size:8.5px;color:#52586c}
+
+
+
+
+
+
+

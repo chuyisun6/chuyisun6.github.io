@@ -1,0 +1,37 @@
+.tw{--blue:#006d69}.vh{--blue:#4735da}
+.scene{display:grid;place-items:center;isolation:isolate;position:relative;overflow:hidden;border-radius:clamp(14px,1.8vw,28px);aspect-ratio:1.88}
+.scene img{position:relative;display:block;animation:arrive .85s var(--ease) both}
+.tw .scene{background:linear-gradient(134deg,#c8fffa,#7ddedb)}
+.tw .scene img{width:85%;margin-top:5%}
+.vh .scene{background:#4232ed}
+.vh .scene img{width:34%}
+.vh .scene:before,.vh .scene:after{content:'';position:absolute;border-radius:100%;width:54%;aspect-ratio:1;background:#ffffff14;z-index:-1;animation:wave 6s ease-in-out infinite alternate}
+.vh .scene:after{width:78%;animation-delay:-3s}
+@keyframes wave{to{transform:scale(1.1)}}
+.board{display:block;width:100%;overflow:hidden;border-radius:clamp(12px,1.6vw,24px);background:white}
+.board img,.inline img{display:block;width:100%}
+.board img{transition:transform .65s var(--ease);cursor:zoom-in}
+.board:hover img{transform:scale(1.012)}
+.story+figure,.note+figure{margin-top:42px}
+.inline{display:grid;grid-template-columns:43% 1fr;align-items:center;gap:8%;margin-top:6vw}
+.inline img{border-radius:20px}
+.inline h3{margin-bottom:16px}.inline p{color:#424957}
+.demoheader{display:flex;align-items:center;justify-content:space-between;gap:20px;margin:60px 0 20px}
+.open{display:inline-block;color:var(--blue);text-decoration:underline;text-underline-offset:4px;font-size:16px}
+iframe{display:block;width:100%;border:0}
+.shopdemo{height:clamp(575px,54vw,790px);border-radius:20px;background:#e1f5f3}
+.walk{background:#ecebff;border-radius:24px;display:flex;align-items:center;justify-content:space-evenly;padding:3% 5%;gap:5%;margin-top:48px}
+.walk iframe{width:min(398px,50%);height:min(740px,76vw);flex:none}
+.walk div{max-width:330px}.walk p{margin:18px 0}
+.walk h3{font-size:clamp(32px,3.4vw,52px)}
+.story p strong{color:var(--ink)}
+.tip{color:var(--muted);max-width:68ch;font-size:16px;margin:0 0 24px}
+@media(max-width:760px){
+ .scene{aspect-ratio:1.2}.tw .scene img{width:99%;margin:0}.vh .scene img{width:53%}
+ .inline{display:flex;flex-direction:column;gap:24px;margin-top:52px;align-items:start}
+ .walk{flex-direction:column;padding:26px 10px}.walk div{padding:0 12px 18px}
+ .walk iframe{width:100%;height:min(740px,161vw)}
+ .shopdemo{height:72svh}.demoheader{align-items:start;flex-direction:column;gap:10px}
+ .meta{gap:9px;flex-wrap:wrap}.story+figure{margin-top:25px}
+ .board{overflow:auto}.board img{width:max(100%,570px)}.board:hover img{transform:none}
+}

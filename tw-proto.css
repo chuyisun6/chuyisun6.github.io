@@ -1,0 +1,342 @@
+/* Total Wireless — 100% Inline Interactive Prototype (Zero iframe!) */
+.twpVp{
+  position:relative;
+  width:100%;
+  aspect-ratio:1472/900;
+  border-radius:clamp(14px,1.7vw,22px);
+  overflow:hidden;
+  background:#080d1f;
+  border:0;
+  box-shadow:none;
+  isolation:isolate;
+  contain:layout style paint;
+}
+.twpStage,.twpStage *{box-sizing:border-box}
+.twpStage{
+  position:absolute;
+  top:0;
+  left:0;
+  width:1472px;
+  height:900px;
+  transform-origin:0 0;
+  transform:scale(var(--ps,1));
+  background:
+    radial-gradient(circle at 16% 18%,rgba(56,232,202,.46) 0%,transparent 48%),
+    radial-gradient(circle at 88% 12%,rgba(88,116,255,.52) 0%,transparent 52%),
+    radial-gradient(circle at 70% 92%,rgba(140,92,255,.35) 0%,transparent 55%),
+    #080d1f;
+  font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;
+  color:#1c2135;
+  -webkit-font-smoothing:antialiased;
+  --navy:#0b1138;
+  --ink:#1c2135;
+  --muted:#676d7e;
+  --line:#e5e7ef;
+  --teal:#52c3b0;
+  --teal-bar:#52c8b6;
+  --teal-text:#237f72;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ease-soft:cubic-bezier(.22,1,.36,1);
+}
+.twpFrame h1,.twpFrame h2,.twpFrame h3,.twpFrame h4,.twpFrame p,.twpFrame ul{margin:0;padding:0;font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;text-wrap:initial}
+.twpFrame h1,.twpFrame h2,.twpFrame h3,.twpFrame h4{line-height:1.2}
+:where(.twpFrame) button{width:auto;height:auto;min-height:0;padding:0;margin:0;letter-spacing:normal;font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif}
+
+.twpFrame{
+  position:absolute;
+  top:90px;
+  left:96px;
+  width:1280px;
+  height:810px;
+  background:var(--teal);
+  border-radius:20px 20px 0 0;
+  overflow:hidden;
+  border:0;
+  box-shadow:none;
+  display:flex;
+  flex-direction:column;
+}
+
+/* Collapsible Top Chrome (Utility + Global Nav smoothly hides on scroll down, returns on scroll up) */
+.twTopChrome{
+  height:90px;
+  flex-shrink:0;
+  overflow:hidden;
+  will-change:margin-top,opacity;
+  transition:margin-top .44s var(--ease),opacity .32s ease;
+}
+.twpFrame.nav-hidden .twTopChrome{
+  margin-top:-90px;
+  opacity:0;
+  pointer-events:none;
+}
+
+/* 1. Top Utility Strip */
+.twUtil{height:34px;background:#f4f5f8;border-bottom:1px solid #eceef4;padding:0 28px;display:flex;align-items:center;justify-content:flex-end;gap:18px;font-size:10.5px;color:#3d4354;flex-shrink:0}
+.twUtil span{display:inline-flex;align-items:center;gap:4px}
+.twUtil u{text-underline-offset:2px}
+
+/* 2. Main White Global Nav */
+.twNavBar{height:56px;background:#ffffff;padding:0 28px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;z-index:5}
+.twNavLeft{display:flex;align-items:center;gap:26px}
+.twLogoImg{height:38px;width:auto;display:block}
+.twLogo{display:inline-flex;flex-direction:column;align-items:flex-start;justify-content:center;background:#e51923;color:#ffffff;padding:6px 16px 7px;border-radius:26px 26px 26px 14px;line-height:.88}
+.twLogo b{font-size:19px;font-weight:700;letter-spacing:-.035em}
+.twLogo small{font-size:8.5px;font-weight:400;letter-spacing:.01em;margin-top:2px;opacity:.96}
+.twLinks{display:flex;align-items:center;gap:26px;font-size:12.5px;font-weight:700;letter-spacing:-.01em;color:#161a32}
+.twLinks span{display:inline-flex;align-items:center;gap:7px}
+.twLinks svg{width:14px;height:14px;stroke:#1d2238;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;fill:none;margin-top:1px}
+.twNavRight{display:flex;align-items:center;gap:18px;font-size:12px;font-weight:700;color:var(--navy)}
+.twNavRight svg{width:17px;height:17px;stroke:var(--navy);stroke-width:1.7;fill:none}
+
+/* 3. Teal Canvas with Soft Concentric Sweeping Mint Arcs */
+.twCanvas{flex:1;min-height:0;position:relative;overflow:hidden;background:var(--teal);padding:34px 66px 0;display:flex;flex-direction:column}
+.twCanvas::before,.twCanvas::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.twCanvas::before{width:980px;height:980px;left:-140px;top:170px;border:54px solid rgba(176,238,227,.36);box-shadow:0 0 0 110px rgba(176,238,227,.18)}
+.twCanvas::after{width:860px;height:860px;right:-160px;top:210px;border:48px solid rgba(176,238,227,.30)}
+
+.twHeadRow{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-shrink:0}
+.twHeadRow h1{font-size:26px;font-weight:700;letter-spacing:-.025em;color:var(--navy)}
+
+/* 4. Two Separate Floating White Cards — Left catalog extends flush to bottom */
+.twSplit{position:relative;z-index:2;flex:1;min-height:0;display:grid;grid-template-columns:1fr 330px;gap:20px;align-items:stretch;padding-bottom:0;transition:grid-template-columns .58s var(--ease),gap .58s var(--ease)}
+.twpFrame:not(.ai-open) .twSplit{grid-template-columns:1fr 0px;gap:0}
+
+/* Left Floating White Storefront Card (extends cleanly flush to bottom edge) */
+.twCardShell{background:#ffffff;border-radius:20px 20px 0 0;box-shadow:0 16px 42px rgba(11,17,56,.10);display:flex;flex-direction:column;overflow:hidden;min-height:0}
+.twStoreScroll{flex:1;overflow-y:auto;padding:34px 36px 44px;scrollbar-width:none;-ms-overflow-style:none}
+.twStoreScroll::-webkit-scrollbar{display:none}
+
+/* Sort By | Top filter row */
+.twTools{display:flex;align-items:flex-start;gap:24px;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:18px;flex-wrap:wrap}
+.twToolCol{display:flex;flex-direction:column;gap:7px}
+.twToolCol.sep{padding-left:22px;border-left:1px solid var(--line)}
+.twToolCol b{font-size:10.5px;font-weight:700;color:var(--navy)}
+.twToolOpts{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.twToolOpts label{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--ink);cursor:pointer}
+.twToolOpts input{width:14px;height:14px;accent-color:var(--navy);cursor:pointer}
+
+/* All filters + Grid columns */
+.twCatalog{display:grid;grid-template-columns:156px 1fr;gap:26px;align-items:start}
+.twFacetTop{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.twFacetTop h3{font-size:15px;font-weight:700;color:var(--navy)}
+.twLink{border:0;background:none;color:var(--navy);font:400 11px/1 "Poppins",sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.twFacets details{border-bottom:1px solid #eceef4;padding:10px 0}
+.twFacets details:last-child{border-bottom:0}
+.twFacets summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;font-size:12px;font-weight:400;color:var(--navy)}
+.twFacets summary::-webkit-details-marker{display:none}
+.twFacets summary small{display:block;font-size:10px;color:#8a90a2;margin-top:2px}
+.twFacets summary svg{width:13px;height:13px;stroke:#1d2238;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0;margin-top:3px;transition:transform .2s ease}
+.twFacets details[open] summary svg{transform:rotate(180deg)}
+.twFacets .opts{display:flex;flex-direction:column;gap:6px;padding-top:8px}
+.twFacets .opts label{display:flex;align-items:center;gap:6px;font-size:11px;color:#394054;cursor:pointer}
+.twFacets .opts input{accent-color:var(--navy)}
+
+/* Active Filter Chips (Exact Figma Mint Pill + Dark Border) */
+.twChipsBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;min-height:28px}
+.twChip{border:1.25px solid var(--navy);background:#e7f7f4;color:var(--navy);font:400 11.5px/1 "Poppins",sans-serif;padding:6px 11px;border-radius:8px;display:inline-flex;align-items:center;gap:7px;cursor:pointer;animation:chipIn .54s var(--ease) var(--cd,0ms) both;transition:background .22s var(--ease),color .22s var(--ease),transform .22s var(--ease)}
+.twChip:hover{background:var(--navy);color:#ffffff;transform:translateY(-1px)}
+@keyframes chipIn{from{opacity:0;transform:translate3d(0,-8px,0) scale(.92)}to{opacity:1;transform:none}}
+.twResCount{font-size:10.5px;color:#82889a;margin-bottom:14px}
+
+/* Borderless Figma Product Cards */
+.twGrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.twpFrame:not(.ai-open) .twGrid{grid-template-columns:repeat(3,1fr)}
+.twProd{display:flex;flex-direction:column;animation:cardIn .68s var(--ease) both}
+@keyframes cardIn{from{opacity:0;transform:translate3d(0,22px,0) scale(.975)}to{opacity:1;transform:none}}
+.twImgBox{position:relative;background:#f7f7f7;border-radius:12px;height:192px;display:flex;align-items:center;justify-content:center;padding:38px 16px 12px;margin-bottom:10px;overflow:hidden;border:1.5px solid transparent;transition:border-color .22s,transform .24s var(--ease)}
+.twProd:hover .twImgBox{border-color:#d2d7ea}
+.twProd.best .twImgBox{border-color:var(--teal);box-shadow:0 8px 24px rgba(82,195,176,.22)}
+.twDealPill{position:absolute;top:9px;left:9px;right:9px;z-index:2;background:#5bc6b4;color:var(--navy);font-size:10.5px;font-weight:700;text-align:center;padding:4.5px 10px;border-radius:999px;line-height:1.15;letter-spacing:-.01em}
+.twImgBox img{max-height:132px;max-width:86%;object-fit:contain;mix-blend-mode:multiply;filter:contrast(1.03) brightness(1.015);transition:transform .3s var(--ease)}
+.twProd:hover .twImgBox img{transform:scale(1.04)}
+.twMetaRow{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:7px}
+.twTagList{display:inline-flex;align-items:center;gap:5px}
+.tw5g{background:#e6f5f3;color:var(--navy);font-size:9.5px;font-weight:700;padding:2.5px 6.5px;border-radius:4px;line-height:1.15}
+.twStar{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--navy);white-space:nowrap}
+.twBrand{font-size:11px;font-weight:700;color:var(--navy);line-height:1.25}
+.twTitle{font-size:16px;font-weight:400;color:var(--navy);margin:1px 0 8px;letter-spacing:-.015em;line-height:1.25}
+.twFrom{font-size:10px;font-weight:400;color:#52586c;line-height:1.2}
+.twPrice{display:flex;align-items:baseline;gap:6px;font-size:20px;font-weight:700;color:var(--navy);letter-spacing:-.025em;line-height:1.15;margin:1px 0 9px}
+.twPrice del{font-size:12px;font-weight:400;color:#52586c;letter-spacing:0}
+.twDots{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.twDots i{width:11.5px;height:11.5px;border-radius:50%;border:1px solid rgba(11,17,56,.16);display:block}
+.twStorRow{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:400;color:var(--navy);margin-bottom:8px;line-height:1.1}
+.twStorSep{width:1px;height:10px;background:#d4d8e2;display:inline-block}
+.twCmpLbl{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:400;color:var(--navy);cursor:pointer;line-height:1}
+.twCmpLbl input{width:12.5px;height:12.5px;accent-color:var(--navy);margin:0}
+
+/* Exact Figma Mint-Tinted Skeleton Cards */
+.twSkel{display:flex;flex-direction:column;gap:10px}
+.twSkel div{background:linear-gradient(90deg,#e7f0ef 25%,#f1f7f6 50%,#e7f0ef 75%);background-size:200% 100%;animation:shimmer 1.15s infinite;border-radius:4px}
+.twSkel .skImg{height:186px;border-radius:12px}
+.twSkel .skSm{height:11px;width:28%}
+.twSkel .skLn{height:14px;width:96%}
+@keyframes shimmer{to{background-position:-200% 0}}
+
+/* Right Floating White AI Assistant Card (Separate Card!) */
+.twAiCard{background:#ffffff;border-radius:20px;box-shadow:0 16px 42px rgba(11,17,56,.12);display:flex;flex-direction:column;overflow:hidden;min-height:0;transition:opacity .28s ease}
+.twpFrame:not(.ai-open) .twAiCard{opacity:0;pointer-events:none}
+.twAiHd{padding:18px 20px 10px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.twAiBrand{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:700;color:var(--teal-text)}
+.twAiClose{border:0;background:transparent;font-size:18px;color:#7a8092;cursor:pointer;padding:2px 6px}
+.twChat{flex:1;overflow-y:auto;padding:10px 20px 14px;display:flex;flex-direction:column;gap:13px}
+.twChat::-webkit-scrollbar{width:4px}
+.twChat::-webkit-scrollbar-thumb{background:rgba(11,17,56,.14);border-radius:99px}
+.twMsg{font-size:13px;line-height:1.45;color:var(--navy);animation:rise .62s var(--ease) var(--md,0ms) both}
+.twMsg.bold{font-weight:700;font-size:13.5px}
+@keyframes rise{from{opacity:0;transform:translate3d(0,18px,0)}to{opacity:1;transform:none}}
+
+/* Exact Deep Navy User Bubble */
+.twBubble{align-self:flex-end;background:var(--navy);color:#ffffff;padding:10px 16px;border-radius:12px 12px 4px 12px;font-size:12.5px;font-weight:400;display:inline-flex;align-items:center;gap:14px;animation:popBub .64s var(--ease) both}
+@keyframes popBub{from{opacity:0;transform:translate3d(0,30px,0) scale(.92)}to{opacity:1;transform:none}}
+.twBubble button{border:0;background:none;color:#ffffff;font:400 11.5px/1 "Poppins",sans-serif;text-decoration:underline;text-underline-offset:2px;cursor:pointer;opacity:.92}
+
+/* Exact Figma Choice Cards */
+.twChoice{width:100%;text-align:left;border:1.25px solid #d5dae7;background:#ffffff;border-radius:12px;padding:12px 13px;cursor:pointer;display:flex;align-items:center;gap:11px;transition:border-color .22s var(--ease),background .22s var(--ease),transform .22s var(--ease);animation:rise .64s var(--ease) var(--cd,0ms) both}
+.twChoice:active{transform:scale(.982)}
+.twChoice:hover,.twChoice.on{border-color:var(--navy);background:#f5f7ff}
+.twChoice i{width:16px;height:16px;border-radius:4px;border:1.5px solid #42485c;display:grid;place-items:center;font-style:normal;font-size:10.5px;font-weight:700;flex-shrink:0;transition:background .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease)}
+.twChoice.on i{background:var(--navy);border-color:var(--navy);color:#ffffff}
+.twChoice b{display:block;font-size:12.5px;font-weight:700;color:var(--navy)}
+.twChoice small{display:block;font-size:11px;font-weight:400;color:#4f5568;margin-top:2px}
+.twActBtn{width:100%;border:0;background:var(--navy);color:#ffffff;font:700 12.5px/1 "Poppins",sans-serif;padding:12px 16px;border-radius:999px;cursor:pointer;transition:background .22s var(--ease),transform .22s var(--ease);animation:rise .46s var(--ease) both}
+.twActBtn:hover{background:#242b64}
+.twActBtn:active{transform:scale(.98)}
+
+.twSpark{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--teal-text)}
+.twSpark span{display:inline-block;animation:spinPulse .9s ease-in-out infinite alternate}
+@keyframes spinPulse{from{transform:scale(.75);opacity:.4}to{transform:scale(1.2);opacity:1}}
+/* Sticky soft fade under AI Assistant header (matching Figma scroll fade) */
+.twAiCard{position:relative}
+.twAiHd{position:relative;z-index:3;background:linear-gradient(180deg,#ffffff 74%,rgba(255,255,255,0) 100%);padding-bottom:14px}
+/* Exact Figma white bordered "Why it's a good fit" card */
+.twFitCard{background:#ffffff;border:1px solid #d5dae7;border-radius:12px;padding:14px 16px;animation:rise .68s var(--ease) 280ms both}
+.twFitCard h4{font-size:13px;font-weight:700;color:var(--navy);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.twFitCard ul{padding-left:16px;font-size:11.5px;line-height:1.65;color:#1b2036}
+.twFitCard li{margin-bottom:2px;animation:rise .52s var(--ease) both}
+.twFitCard li:nth-child(1){animation-delay:420ms}
+.twFitCard li:nth-child(2){animation-delay:540ms}
+.twFitCard li:nth-child(3){animation-delay:660ms}
+/* Follow-up prompt + 3 dark-navy buttons anchored cleanly right above the text input bar */
+#followSlot{flex:1;display:flex;flex-direction:column}
+.twFollow{flex:1;display:flex;flex-direction:column;gap:14px;margin-top:4px;overflow:visible}
+.twFollow .twMsg{animation:rise .62s var(--ease) 0ms both}
+.twFollowBtns{margin-top:auto;padding-top:10px;padding-bottom:2px;display:flex;flex-direction:column;align-items:center;gap:8px}
+.twFollowRow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.twDarkBtn{border:0;background:var(--navy);color:#ffffff;font:700 11.5px/1 "Poppins",sans-serif;padding:10px 16px;border-radius:7px;cursor:pointer;transition:background .22s var(--ease),transform .22s var(--ease);animation:slideFromInput .76s var(--ease) var(--bd,120ms) both;will-change:transform,opacity}
+.twDarkBtn:hover{background:#222a66;transform:translateY(-1.5px)}
+.twDarkBtn:active{transform:scale(.97)}
+@keyframes slideFromInput{
+  0%{opacity:0;transform:translate3d(0,44px,0) scale(.94)}
+  100%{opacity:1;transform:translate3d(0,0,0) scale(1)}
+}
+
+/* Exact Figma Rounded-Rect Input + Mic + Separate Circular ↑ Button */
+.twForm{padding:12px 18px 14px;display:grid;grid-template-columns:1fr 34px;gap:8px;align-items:center;flex-shrink:0}
+.twInputWrap{position:relative;display:flex;align-items:center}
+.twInputWrap input{width:100%;height:42px;border:1.25px solid #cfd5e3;border-radius:10px;padding:0 34px 0 13px;font:400 12px/1 "Poppins",sans-serif;color:var(--navy);outline:none;transition:border-color .18s}
+.twInputWrap input:focus{border-color:var(--teal-text)}
+.twInputWrap svg{position:absolute;right:10px;width:15px;height:15px;stroke:#5d6478;stroke-width:1.6;fill:none;pointer-events:none}
+.twSend{width:34px;height:34px;border-radius:50%;border:0;background:#35385c;color:#ffffff;cursor:pointer;display:grid;place-items:center;transition:background .2s var(--ease),transform .2s var(--ease)}
+.twSend svg{width:17px;height:17px;stroke:#ffffff;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:miter}
+.twSend:hover{background:var(--navy)}
+.twSend:active{transform:scale(.94)}
+.twForm small{grid-column:1/-1;font-size:9.5px;color:#5f6578;text-align:center}
+
+/* Compare Bar + Modal */
+.twCompBar{position:absolute;left:44px;bottom:24px;background:var(--navy);color:#ffffff;padding:10px 16px;border-radius:999px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:14px;box-shadow:0 12px 28px rgba(11,17,56,.28);z-index:10}
+.twCompBar[hidden]{display:none}
+.twCompBar button{border:0;background:var(--teal);color:var(--navy);font:700 11px/1 "Poppins",sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}
+.twCompBar button.clr{background:transparent;color:rgba(255,255,255,.8);text-decoration:underline;padding:0}
+.twModal{position:absolute;inset:0;background:rgba(11,17,56,.46);backdrop-filter:blur(4px);display:grid;place-items:center;z-index:20;padding:20px}
+.twModal[hidden]{display:none}
+.twModalBox{background:#ffffff;border-radius:18px;padding:22px;max-width:600px;width:100%;max-height:85%;overflow:auto;position:relative}
+.twModalClose{position:absolute;top:14px;right:14px;border:0;background:#f0f2f8;width:30px;height:30px;border-radius:50%;font-size:18px;cursor:pointer}
+.twModalGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-top:12px}
+.twModalCard{background:#f7f8fc;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.twModalCard img{height:110px;object-fit:contain;margin-bottom:8px}
+.twModalCard h4{font-size:14px;color:var(--navy);margin-bottom:4px}
+.twModalCard p{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+.twAiCard{margin-bottom:20px}
+.twpFrame .twDarkBtn{width:auto}
+.twpFrame .twChip{width:auto}
+.twpFrame .twSend{width:34px;height:34px;padding:0}
+.twpFrame .twAiClose{width:auto;height:auto;padding:2px 6px}
+
+/* Guided GIF-style Walkthrough: Pulsing Hotspot (exact match to Hero) + Step Highlights */
+.twpFrame.is-idle{cursor:pointer}
+.twpFrame.is-playing .twStoreScroll,
+.twpFrame.is-playing .twChat{pointer-events:none}
+.twpHotspot{
+  position:absolute;
+  left:50%;
+  top:52%;
+  transform:translate(-50%,-50%);
+  z-index:24;
+  width:42px;
+  height:42px;
+  display:grid;
+  place-items:center;
+  pointer-events:none;
+  transition:opacity .28s var(--ease),transform .28s var(--ease);
+}
+.twpHotspot .ring{
+  position:absolute;
+  inset:-15px;
+  border-radius:50%;
+  border:2px solid rgba(11,17,56,.42);
+  animation:twpPulse 2.2s var(--ease-soft) infinite;
+}
+.twpHotspot .ring.r2{
+  animation-delay:.75s;
+  border-color:rgba(68,197,174,.84);
+}
+.twpHotspot .dot{
+  width:15px;
+  height:15px;
+  border-radius:50%;
+  background:var(--navy);
+  border:2.5px solid #ffffff;
+  box-shadow:0 4px 16px rgba(11,17,56,.34);
+}
+@keyframes twpPulse{
+  0%{transform:scale(.42);opacity:.92}
+  78%{transform:scale(1.88);opacity:0}
+  100%{transform:scale(1.88);opacity:0}
+}
+.twpFrame.is-playing .twpHotspot{
+  opacity:0;
+  transform:translate(-50%,-50%) scale(.48);
+}
+
+/* Step-by-step highlight cues */
+.twInputWrap.is-hl input{
+  border-color:#26c9ae;
+  box-shadow:0 0 0 3.5px rgba(82,195,176,.28);
+  background:#f8fefe;
+}
+.twSend.is-press{
+  transform:scale(.88);
+  background:var(--navy);
+  box-shadow:0 0 0 6px rgba(82,195,176,.36);
+}
+.twChoice.is-hl{
+  border-color:#26c9ae;
+  background:#eefbf8;
+  box-shadow:0 0 0 3px rgba(82,195,176,.24);
+  transform:scale(.985);
+}
+.twActBtn.is-press{
+  transform:scale(.95);
+  background:#222a66;
+  box-shadow:0 0 0 5px rgba(82,195,176,.32);
+}
+.twChip.is-new{
+  box-shadow:0 0 0 3px rgba(82,195,176,.34);
+}
+.twToolOpts label.is-hl{
+  color:#157063;
+  font-weight:700;
+}

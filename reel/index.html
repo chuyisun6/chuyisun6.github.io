@@ -1,0 +1,11 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Total Wireless · Shop products</title>
+<link rel="stylesheet" href="style.css">
+<body class="solo"><header><h1>Shop products</h1><button id="reset">↻ &nbsp; Restart demo</button></header>
+<main><section>
+<div class="tools"><div><b>Sort By</b><div id="order"></div></div><div><b>Top filter</b><div id="brands"></div></div></div>
+<div class="results"><aside><h3>All filters <button id="clear">Clear all</button></h3><div id="filters"></div></aside>
+<div><div id="heading" aria-live="polite"></div><div id="list"></div></div></div></section>
+<article><h2><svg viewBox="0 0 42 42" width="42" height="42" aria-hidden="true"><path fill="#008378" d="M15 8Q16 24 30 25Q16 26 15 41Q14 26 0 25Q14 24 15 8"/><path fill="#00c8b7" d="M28 0Q29 10 38 11Q29 12 28 22Q27 12 18 11Q27 10 28 0"/></svg>AI Assistant<button id="collapse" aria-label="Minimize assistant">×</button></h2>
+<div id="chat" aria-live="polite"></div>
+<form><input id="query" placeholder="Say anything" aria-label="Message AI Assistant" autocomplete="off"><button aria-label="Send message"><span>↑</span></button><small>This chat relies on experimental GenAI and may not be accurate.</small></form></article>
+</main><button id="open" hidden>✦ AI Assistant</button><div id="bar" hidden></div><dialog><button id="close" aria-label="Close">×</button><div id="details"></div></dialog><script src="app.js"></script></html>
