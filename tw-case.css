@@ -958,10 +958,13 @@
   display:block;
   width:100%;
   height:auto;
-  transition:transform .5s cubic-bezier(.16,1,.3,1);
 }
-.twGridStage:hover .twGridSheet img{
-  transform:scale(1.015);
+body.tw .twStaticBoard img{
+  cursor:default;
+  transition:none;
+}
+body.tw .twStaticBoard:hover img{
+  transform:none;
 }
 
 /* =========================================================
