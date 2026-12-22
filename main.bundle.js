@@ -673,4 +673,46 @@ document.fonts.ready.then(measure);
  requestAnimationFrame(step)
 })();
 
+/* Option C: Word-by-word masked baseline rise for homepage project dates & titles */
+(function(){
+ const heads=all('.projHead')
+ if(!heads.length)return
+ const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+ heads.forEach(h=>{
+  const em=h.querySelector('em')
+  if(em&&em.textContent.trim()){
+   const raw=em.textContent.trim()
+   em.setAttribute('aria-label',raw)
+   em.innerHTML='<span class="w-mask" aria-hidden="true"><span class="w-in" style="--wd:0ms">'+esc(raw)+'</span></span>'
+  }
+  const h2=h.querySelector('h2')
+  if(h2&&h2.textContent.trim()){
+   const raw=h2.textContent.trim()
+   h2.setAttribute('aria-label',raw)
+   let idx=0
+   h2.innerHTML=raw.split(/(\s+)/).map(tok=>{
+    if(/^\s+$/.test(tok))return ' '
+    const d=160+idx*130
+    idx++
+    return '<span class="w-mask" aria-hidden="true"><span class="w-in" style="--wd:'+d+'ms">'+esc(tok)+'</span></span>'
+   }).join('')
+  }
+ })
+ if(reduced.matches||!('IntersectionObserver' in window)){
+  heads.forEach(h=>h.classList.add('is-in'))
+  return
+ }
+ const enterIo=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+   if(e.isIntersecting)e.target.classList.add('is-in')
+  })
+ },{rootMargin:'-4% 0px -22% 0px',threshold:0.01})
+ const resetIo=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+   if(!e.isIntersecting)e.target.classList.remove('is-in')
+  })
+ },{threshold:0})
+ heads.forEach(h=>{enterIo.observe(h);resetIo.observe(h)})
+})();
+
 })();
