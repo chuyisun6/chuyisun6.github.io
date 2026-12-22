@@ -52,16 +52,13 @@
 
   function isUnlocked(){
     if(memUnlocked) return true;
+    try{
+      if(isPreviewHost() && !/[?&]lock=1(?:&|$)/.test(location.search)) return true;
+    }catch(_){}
     try{ if(localStorage.getItem(STORAGE_KEY) === '1') return true; }catch(_){}
     try{ if(sessionStorage.getItem(STORAGE_KEY) === '1') return true; }catch(_){}
     try{ if(document.cookie.indexOf(COOKIE_KEY + '=1') !== -1) return true; }catch(_){}
     try{ if(window.name === STORAGE_KEY) return true; }catch(_){}
-    try{
-      if(isPreviewHost() && document.referrer){
-        const ref = new URL(document.referrer);
-        if(ref.origin === location.origin && !/[?&]lock=1(?:&|$)/.test(location.search)) return true;
-      }
-    }catch(_){}
     return false;
   }
 

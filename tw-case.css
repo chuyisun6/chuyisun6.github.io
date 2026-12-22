@@ -1210,72 +1210,65 @@
 }
 
 /* =========================================================
-   UNIFIED THEME: DARK LIQUID AURORA (Option C)
-   Obsidian #080d1f + Liquid Teal #38e8ca · Cobalt #5874ff · Violet #8c5cff
+   UNIFIED THEME: 3-DEPTH ROYAL INDIGO (#19005F · #2E1688 · #4B35B2)
+   Hero uses 3-depth gradient; all content blocks below use alternating solid depths
    ========================================================= */
 body.tw{
-  --tw-aurora-a:
-    radial-gradient(circle at 16% 18%,rgba(56,232,202,.46) 0%,transparent 48%),
-    radial-gradient(circle at 88% 12%,rgba(88,116,255,.52) 0%,transparent 52%),
-    radial-gradient(circle at 70% 92%,rgba(140,92,255,.35) 0%,transparent 55%),
-    #080d1f;
-  --tw-aurora-b:
-    radial-gradient(circle at 84% 16%,rgba(56,232,202,.44) 0%,transparent 48%),
-    radial-gradient(circle at 14% 24%,rgba(88,116,255,.50) 0%,transparent 52%),
-    radial-gradient(circle at 38% 92%,rgba(140,92,255,.34) 0%,transparent 55%),
-    #080d1f;
-  --tw-aurora-soft:
-    radial-gradient(circle at 18% 18%,rgba(56,232,202,.38) 0%,transparent 52%),
-    radial-gradient(circle at 88% 82%,rgba(88,116,255,.42) 0%,transparent 54%),
-    #080d1f;
+  --tw-indigo-deep:#19005f;
+  --tw-indigo-mid:#2e1688;
+  --tw-indigo-light:#4b35b2;
+  --tw-hero-grad:
+    radial-gradient(ellipse 68% 66% at 16% 18%,rgba(108,86,224,.56) 0%,transparent 58%),
+    radial-gradient(ellipse 72% 72% at 54% 48%,rgba(46,22,136,.84) 0%,transparent 68%),
+    linear-gradient(135deg,#4b35b2 0%,#2e1688 48%,#19005f 100%);
 }
 
-/* Hero (#twHeroVp) */
-body.tw .twhVp{background:#080d1f}
-body.tw .twhStage{background:var(--tw-aurora-a)}
+/* Hero (#twHeroVp) — 3-depth gradient */
+body.tw .twhVp{background:#19005f}
+body.tw .twhStage{background:var(--tw-hero-grad)}
 
-/* 01 The Challenge cards */
+/* 01 The Challenge cards — Solid B (#2E1688) */
 body.tw .twChalMedia.dark,
-body.tw .twChalMedia.blue{background:var(--tw-aurora-soft)}
+body.tw .twChalMedia.blue{background:var(--tw-indigo-mid)}
 
-/* 02 Guide the decision — Entry Points (transparent PNG stays legible on cool aurora-tinted ice stage) */
+/* 02 Guide the decision — Entry Points (transparent PNG stays legible on cool indigo-tinted ice stage) */
 body.tw .twEntryStage{
   background:
-    radial-gradient(circle at 18% 20%,rgba(56,232,202,.14) 0%,transparent 50%),
-    radial-gradient(circle at 84% 18%,rgba(88,116,255,.12) 0%,transparent 52%),
-    #eef3fa;
-  border:1px solid rgba(8,13,31,.07);
+    radial-gradient(circle at 18% 20%,rgba(75,53,178,.09) 0%,transparent 52%),
+    radial-gradient(circle at 84% 18%,rgba(46,22,136,.07) 0%,transparent 52%),
+    #f1f0fa;
+  border:1px solid rgba(25,0,95,.07);
 }
 
-/* 02 Guide the decision — Keeping the conversation in context (#twCtxVp) */
-body.tw .twcVp{background:#080d1f;border:0}
-body.tw .twcStage{background:var(--tw-aurora-b)}
+/* 02 Guide the decision — Keeping the conversation in context (#twCtxVp) — Solid C (#4B35B2) */
+body.tw .twcVp{background:var(--tw-indigo-light);border:0}
+body.tw .twcStage{background:var(--tw-indigo-light)}
 body.tw .twcDesk,
-body.tw .twcMob{border-color:rgba(255,255,255,.16);box-shadow:0 22px 54px rgba(2,5,18,.42)}
+body.tw .twcMob{border-color:rgba(255,255,255,.22);box-shadow:0 20px 48px rgba(18,0,68,.26)}
 body.tw .twcTogWrap{
   background:rgba(255,255,255,.12);
   border:1px solid rgba(255,255,255,.22);
   backdrop-filter:blur(14px);
   -webkit-backdrop-filter:blur(14px);
-  box-shadow:0 8px 24px rgba(2,5,18,.34);
+  box-shadow:0 8px 24px rgba(18,0,68,.30);
 }
-body.tw .twcVp:hover .twcTogWrap{box-shadow:0 14px 32px rgba(2,5,18,.48)}
+body.tw .twcVp:hover .twcTogWrap{box-shadow:0 14px 32px rgba(18,0,68,.42)}
 body.tw .twcTogBtn{color:rgba(255,255,255,.84)}
 body.tw .twcTogBtn:hover:not([aria-pressed="true"]){background:rgba(255,255,255,.12);color:#ffffff}
-body.tw .twcTogBtn[aria-pressed="true"]{background:#ffffff;color:#080d1f;box-shadow:0 4px 14px rgba(2,5,18,.28)}
+body.tw .twcTogBtn[aria-pressed="true"]{background:#ffffff;color:#19005f;box-shadow:0 4px 14px rgba(18,0,68,.26)}
 
-/* 02 Guide the decision — Keeping shoppers in control (#twFltVp) */
-body.tw .twfVp{background:#080d1f}
-body.tw .twfStage{background:var(--tw-aurora-a)}
+/* 02 Guide the decision — Keeping shoppers in control (#twFltVp) — Solid B (#2E1688) */
+body.tw .twfVp{background:var(--tw-indigo-mid)}
+body.tw .twfStage{background:var(--tw-indigo-mid)}
 
-/* 03 Clarify the catalog — Web & Mobile Offer Cards (#twOfferVp) */
-body.tw .twOfferVp{background:var(--tw-aurora-b);color:#ffffff}
-body.tw .twOfferCap{color:#9deee0;letter-spacing:.06em}
+/* 03 Clarify the catalog — Web & Mobile Offer Cards (#twOfferVp) — Solid C (#4B35B2) */
+body.tw .twOfferVp{background:var(--tw-indigo-light);color:#ffffff}
+body.tw .twOfferCap{color:#e6e2ff;letter-spacing:.06em}
 body.tw .twCardWeb,
-body.tw .twCardMob{border-color:rgba(255,255,255,.16);box-shadow:0 22px 52px rgba(2,5,18,.44)}
+body.tw .twCardMob{border-color:rgba(255,255,255,.18);box-shadow:0 22px 52px rgba(18,0,68,.30)}
 
-/* 03 Clarify the catalog — Mobile Grid Exploration (.twGridStage) */
-body.tw .twGridStage{background:var(--tw-aurora-a)}
+/* 03 Clarify the catalog — Mobile Grid Exploration (.twGridStage) — Solid A (#19005F) */
+body.tw .twGridStage{background:var(--tw-indigo-deep)}
 
 /* Keep all outer showcase blocks on Total Wireless flat & shadow-free */
 body.tw .twhVp,
@@ -1290,9 +1283,8 @@ body.tw .studio,
 body.tw figure .board{box-shadow:none}
 
 /* =========================================================
-   04 OUTCOME — WEB-FIRST EDITORIAL OVERVIEW (#twOcVp)
+   04 OUTCOME — WEB-FIRST EDITORIAL OVERVIEW (#twOcVp) — Solid B (#2E1688)
    Large Web Showcase on Left + Right-Cropped Mobile/AI Column on Right
-   Straight crisp grid, zero empty gaps, Dark Liquid Aurora backdrop
    ========================================================= */
 figure.twOutcomeCollage{
   width:100%;
@@ -1308,7 +1300,7 @@ figure.twOutcomeCollage{
   aspect-ratio:1180/700;
   overflow:hidden;
   isolation:isolate;
-  background:#080d1f;
+  background:var(--tw-indigo-mid);
   user-select:none;
   font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;
   color:#0b1138;
@@ -1322,7 +1314,7 @@ figure.twOutcomeCollage{
   transform-origin:0 0;
   transform:scale(var(--ocs,1));
   overflow:hidden;
-  background:var(--tw-aurora-a);
+  background:var(--tw-indigo-mid);
 }
 .twOcZoom{
   width:100%;height:100%;

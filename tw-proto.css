@@ -5,7 +5,7 @@
   aspect-ratio:1472/900;
   border-radius:clamp(14px,1.7vw,22px);
   overflow:hidden;
-  background:#080d1f;
+  background:#19005f;
   border:0;
   box-shadow:none;
   isolation:isolate;
@@ -20,11 +20,7 @@
   height:900px;
   transform-origin:0 0;
   transform:scale(var(--ps,1));
-  background:
-    radial-gradient(circle at 16% 18%,rgba(56,232,202,.46) 0%,transparent 48%),
-    radial-gradient(circle at 88% 12%,rgba(88,116,255,.52) 0%,transparent 52%),
-    radial-gradient(circle at 70% 92%,rgba(140,92,255,.35) 0%,transparent 55%),
-    #080d1f;
+  background:#19005f;
   font-family:"Poppins",-apple-system,BlinkMacSystemFont,sans-serif;
   color:#1c2135;
   -webkit-font-smoothing:antialiased;

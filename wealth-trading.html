@@ -4,9 +4,572 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wealth Trading · Goldman Sachs — Chuyi Sun</title>
 <link rel="stylesheet" href="fonts.css"><link rel="stylesheet" href="detail.css">
-<link rel="stylesheet" href="stories.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="case.css"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="gate.css?v=20261221b"><script src="gate.js?v=20261221i"></script><script>window.ChuyiGate&&window.ChuyiGate.protectPage("Wealth Trading","#051daa");</script></head>
-<body>
+<link rel="stylesheet" href="stories.css"><link rel="stylesheet" href="edition.css"><link rel="stylesheet" href="case.css?v=20261221n"><link rel="stylesheet" href="wt-case.css?v=20261221j"><link rel="icon" type="image/svg+xml" href="favicon.svg"><link rel="stylesheet" href="gate.css?v=20261221b"><script src="gate.js?v=20261221j"></script><script>window.ChuyiGate&&window.ChuyiGate.protectPage("Wealth Trading","#051daa");</script></head>
+<body class="wt">
 <header><a href="./#trading">← Selected work</a><span class="hdrLinks"><a href="Chuyi_Resume_2026.pdf" target="_blank" rel="noopener">Resume ↗</a><a href="https://www.linkedin.com/in/sunchuyi/" target="_blank" rel="noopener">LinkedIn ↗</a></span></header>
-<main><div class="intro"><p class="meta"><span>Goldman Sachs</span><span>Private Wealth Management</span></p><h1>From order to outcome.</h1><p>I worked with traders and product teams to connect quotes, order entry and status tracking across desktop and mobile.</p></div><aside><div>Client<b>Goldman Sachs</b></div><div>Product<b>Wealth Trading</b></div><div>Scope<b>Self-directed trading</b></div><div>Platforms<b>Desktop & mobile</b></div></aside><figure class="lead"><img src="work/trading1.webp" alt="Desktop and mobile order entry"></figure><nav aria-label="Case study chapters"><a href="#entry">Order entry</a><a href="#status">Order status</a></nav><section id="entry" class="chapter"><div class="story"><small>01　Order entry</small><h2>Keep the quote in view.</h2><div><p>On desktop, clients can read the options chain alongside the order ticket. On mobile, the selected contract and quote travel with them into order entry.</p></div></div><figure class="ticket"><img src="work/trading1.webp" alt="Mobile quote and order ticket"></figure></section>
-<section id="status" class="chapter"><div class="story"><small>02　Order status</small><h2>What happened to my order?</h2><div><p>An order can be received before it’s filled. A confirmation acknowledges receipt, while the order table lets clients check whether a trade was filled, canceled or rejected.</p></div></div><figure class="lead"><img src="work/trading2.webp" alt="Validation, confirmation and order states"></figure></section>
-</main><footer><a href="./#trading">← Selected work</a><a href="mobile-design-system.html">Next · Mobile Design System ↗</a></footer><script src="detail.js"></script></body></html>
+<main>
+<div class="intro">
+  <p class="meta"><span>Goldman Sachs · Private Wealth Management</span><span>2021</span></p>
+  <h1>More control over trading.</h1>
+  <p>I designed self-directed equity and options trading tools that let private wealth clients place orders within advisor-managed guardrails—shipped across desktop and mobile to 1,000+ clients.</p>
+</div>
+<aside>
+  <div>My role<b>Product Designer</b></div>
+  <div>Team<b>3 Product Designers</b></div>
+  <div>Platforms<b>Desktop &amp; Mobile</b></div>
+  <div>Impact<b>1,000+ PWM clients</b></div>
+</aside>
+
+<!-- HERO: 1:1 DESKTOP + 2 MOBILE PANORAMA -->
+<figure class="wtStage wtHeroStage" aria-label="Goldman Sachs Private Wealth Management desktop and mobile equity and options trading platform">
+  <div class="wtHeroGrid">
+    <!-- Desktop Window -->
+    <div class="gsWin">
+      <div class="gsNav">
+        <div class="gsNavLeft">
+          <div class="gsLogo">Goldman<br>Sachs</div>
+          <div class="gsNavLinks">
+            <span>Portfolio</span><span>Transfers</span><span class="is-on">Trade</span><span>Banking</span><span>Insights</span><span>Markets</span><span>Documents</span><span>Tax Center</span>
+          </div>
+        </div>
+        <div class="gsNavRight">
+          <span class="gsIco" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span>
+          <span class="gsIco" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 11h8l-1-1.5V6.5a3 3 0 0 0-6 0v3L4 11z"/><path d="M6.8 13a1.3 1.3 0 0 0 2.4 0"/></svg><i class="gsDot"></i></span>
+          <span class="gsIco" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.6"/><path d="M3.2 13.5a4.8 4.8 0 0 1 9.6 0"/></svg></span>
+          <span>Sign Out</span>
+        </div>
+      </div>
+
+      <div class="gsDeskBody">
+        <!-- Clean Dimmed Scrim Overlay -->
+        <div class="gsDimStrip" aria-hidden="true"></div>
+
+        <!-- Left Slide-over: AAPL Option Chain -->
+        <div class="gsChainPane">
+          <div class="gsPaneTop">
+            <div>
+              <div class="gsTicker">AAPL<small>APPLE, INC. · NASDAQ</small></div>
+              <div class="gsQuoteLine"><span class="gsQuotePrice">171.06</span><span class="gsQuoteChg">-0.97 &nbsp;-0.56%</span></div>
+            </div>
+            <span class="gsClose" aria-hidden="true">×</span>
+          </div>
+          <div class="gsStampRow">
+            <span>↻ Mar 07, 2019 11:29AM EST</span>
+            <span class="gsLink">Full option chain</span>
+          </div>
+          <div class="gsFilterRow">
+            <span class="gsChip">Strike price</span>
+            <span class="gsChip">10 Strikes ▾</span>
+            <span class="gsChip">Mar 2019 ▾</span>
+            <span class="gsChip">Calls &amp; Puts ▾</span>
+          </div>
+          <table class="gsChainTable">
+            <thead>
+              <tr><th colspan="3" class="gsGroupTh">Calls</th><th class="gsGroupTh"></th><th colspan="3" class="gsGroupTh">Puts</th></tr>
+              <tr><th>Bid</th><th>Ask</th><th>Last</th><th>Strike</th><th>Bid</th><th>Ask</th><th>Last</th></tr>
+            </thead>
+            <tbody>
+              <tr class="gsChainDate"><td colspan="7">▾ Mar 09, 2019</td></tr>
+              <tr><td class="itm">14.45</td><td class="itm">14.65</td><td class="itm">15.80</td><td class="strike">160.00</td><td>0.26</td><td>0.29</td><td>0.24</td></tr>
+              <tr><td class="itm">12.10</td><td class="itm">12.25</td><td class="itm">12.59</td><td class="strike">162.50</td><td>0.37</td><td>0.39</td><td>0.33</td></tr>
+              <tr><td class="itm">9.80</td><td class="itm">9.95</td><td class="itm">10.92</td><td class="strike">165.00</td><td>0.55</td><td>0.57</td><td>0.50</td></tr>
+              <tr><td class="itm">7.65</td><td class="itm">7.75</td><td class="itm">8.15</td><td class="strike">167.50</td><td>0.85</td><td>0.88</td><td>0.80</td></tr>
+              <tr><td class="itm">5.60</td><td class="itm">5.75</td><td class="itm">6.00</td><td class="strike">170.00</td><td>1.35</td><td>1.38</td><td>1.21</td></tr>
+              <tr><td>3.90</td><td>4.00</td><td>4.35</td><td class="strike">172.50</td><td class="itm">2.11</td><td class="itm">2.13</td><td class="itm">1.96</td></tr>
+              <tr><td>2.49</td><td>2.52</td><td>2.81</td><td class="strike">175.00</td><td class="itm">3.15</td><td class="itm">3.25</td><td class="itm">3.00</td></tr>
+              <tr><td>1.42</td><td>1.44</td><td>1.65</td><td class="strike">177.50</td><td class="itm">4.60</td><td class="itm">4.70</td><td class="itm">4.33</td></tr>
+              <tr><td>0.76</td><td>0.79</td><td>0.92</td><td class="strike">180.00</td><td class="itm">6.40</td><td class="itm">6.55</td><td class="itm">6.00</td></tr>
+              <tr><td>0.35</td><td>0.37</td><td>0.48</td><td class="strike">182.50</td><td class="itm">8.55</td><td class="itm">8.65</td><td class="itm">8.00</td></tr>
+              <tr class="gsChainDate"><td colspan="7">▾ Mar 15, 2019</td></tr>
+              <tr><td class="itm">14.45</td><td class="itm">14.65</td><td class="itm">15.80</td><td class="strike">160.00</td><td>0.26</td><td>0.28</td><td>0.24</td></tr>
+              <tr><td class="itm">12.10</td><td class="itm">12.25</td><td class="itm">12.59</td><td class="strike">162.50</td><td>0.37</td><td>0.39</td><td>0.33</td></tr>
+              <tr><td class="itm">9.80</td><td class="itm">9.95</td><td class="itm">10.92</td><td class="strike">165.00</td><td>0.55</td><td>0.57</td><td>0.50</td></tr>
+              <tr><td class="itm">7.65</td><td class="itm">7.75</td><td class="itm">8.15</td><td class="strike">167.50</td><td>0.85</td><td>0.88</td><td>0.80</td></tr>
+              <tr><td class="itm">5.60</td><td class="itm">5.75</td><td class="itm">6.00</td><td class="strike">170.00</td><td>1.35</td><td>1.38</td><td>1.21</td></tr>
+              <tr><td>3.90</td><td>4.00</td><td>4.35</td><td class="strike">172.50</td><td class="itm">2.11</td><td class="itm">2.13</td><td class="itm">1.96</td></tr>
+              <tr><td>2.49</td><td>2.52</td><td>2.81</td><td class="strike">175.00</td><td class="itm">3.15</td><td class="itm">3.25</td><td class="itm">3.00</td></tr>
+              <tr><td>1.42</td><td>1.44</td><td>1.65</td><td class="strike">177.50</td><td class="itm">4.60</td><td class="itm">4.70</td><td class="itm">4.33</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Right Slide-over: ENTER ORDER -->
+        <div class="gsOrderPane">
+          <div class="gsOrderHead">
+            <h3>ENTER ORDER</h3>
+            <span class="gsClose" aria-hidden="true">×</span>
+          </div>
+          <div class="gsTabs">
+            <span class="is-on">Equities/ETFs</span>
+            <span>Options</span>
+          </div>
+          <div class="gsField">
+            <div class="gsLabelRow"><span>Account</span><small>↻ Mar 07, 2019 11:29AM EST</small></div>
+            <div class="gsSelect"><span>Aubrey Victoria Herrera (...567-8)</span><span>▾</span></div>
+            <div class="gsKV"><span>Margin buying power</span><b>700.00</b></div>
+            <div class="gsKV"><span>Available cash</span><b>5,000.00</b></div>
+            <div class="gsKV"><span></span><span class="gsLink">See more ▾</span></div>
+          </div>
+          <div class="gsField">
+            <div class="gsLabelRow"><span>Security</span><span class="gsLink">Option chain</span></div>
+            <div class="gsSelect muted"><span>⌕ &nbsp;AAPL</span><span>×</span></div>
+          </div>
+          <div class="gsQuoteCard">
+            <div class="gsLabelRow"><span>Latest price</span><small>↻ 11:29AM EST</small></div>
+            <div class="gsQuoteLine"><span class="gsQuotePrice" style="font-size:12.5px">171.06</span><span class="gsQuoteChg">-0.97 &nbsp;-0.56%</span></div>
+            <div class="gsQuoteMeta">
+              <div><span>Bid × Size</span><b>171.04 × 41</b></div>
+              <div><span>Ask × Size</span><b>171.08 × 25</b></div>
+              <div><span>Volume</span><b>19,049,495</b></div>
+              <div><span>Exchange</span><b>NASDAQ</b></div>
+            </div>
+          </div>
+          <div class="gsField">
+            <div class="gsLabelRow"><span>Action</span></div>
+            <div class="gsSelect"><span>Select</span><span>▾</span></div>
+          </div>
+          <div class="gsField">
+            <div class="gsLabelRow"><span>Quantity</span></div>
+            <div class="gsSelect muted"><span>Enter shares</span><span></span></div>
+          </div>
+          <div class="gsField">
+            <div class="gsLabelRow"><span>Order type</span></div>
+            <div class="gsSelect"><span>Select</span><span>▾</span></div>
+          </div>
+          <div class="gsFootBtns">
+            <span class="gsBtnGhost">Cancel</span>
+            <span class="gsBtnPri">Review Order</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Phone 1: AAPL Option Chain -->
+    <div class="gsPhone" aria-label="Mobile option chain view">
+      <div class="gsIosTop">
+        <div class="gsIosStatus"><span>13:05</span><span>••• 5G</span></div>
+        <div class="gsSafari">goldman.com</div>
+      </div>
+      <div class="gsPhoneBody">
+        <div style="font-size:9px;color:#475569;line-height:1">‹</div>
+        <div class="gsTicker">AAPL<small>APPLE, INC. · NASDAQ</small></div>
+        <div class="gsQuoteLine"><span class="gsQuotePrice" style="font-size:13px">171.06</span><span class="gsQuoteChg">-0.97 &nbsp;-0.56%</span></div>
+        <div class="gsStampRow"><span>↻ 11:29AM EST</span><span class="gsLink">Full option chain</span></div>
+        <div class="gsSeg"><span class="is-on">Calls</span><span>Puts</span></div>
+        <div style="font-size:6.8px;font-weight:500;color:#1971d2">Mar 09, 2019</div>
+        <table class="gsChainTable">
+          <thead><tr><th>Bid</th><th>Ask</th><th>Last</th><th>Strike</th></tr></thead>
+          <tbody>
+            <tr><td class="itm">14.45</td><td class="itm">14.65</td><td class="itm">15.80</td><td class="strike">160.00</td></tr>
+            <tr><td class="itm">12.10</td><td class="itm">12.25</td><td class="itm">12.59</td><td class="strike">162.50</td></tr>
+            <tr><td class="itm">9.80</td><td class="itm">9.95</td><td class="itm">10.92</td><td class="strike">165.00</td></tr>
+            <tr><td class="itm">7.65</td><td class="itm">7.75</td><td class="itm">8.15</td><td class="strike">167.50</td></tr>
+            <tr><td class="itm">5.60</td><td class="itm">5.75</td><td class="itm">6.00</td><td class="strike">170.00</td></tr>
+            <tr><td>3.90</td><td>4.00</td><td>4.35</td><td class="strike">172.50</td></tr>
+            <tr><td>2.49</td><td>2.52</td><td>2.81</td><td class="strike">175.00</td></tr>
+            <tr><td>1.42</td><td>1.44</td><td>1.65</td><td class="strike">177.50</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gsHomeInd"></div>
+    </div>
+
+    <!-- Mobile Phone 2: Mobile Order Entry (Options) -->
+    <div class="gsPhone" aria-label="Mobile options order entry view">
+      <div class="gsIosTop">
+        <div class="gsIosStatus"><span>13:05</span><span>••• 5G</span></div>
+        <div class="gsSafari">goldman.com</div>
+      </div>
+      <div class="gsPhoneBody">
+        <div style="text-align:left;font-size:9px;font-weight:300;letter-spacing:.01em;color:#334155">Order Entry</div>
+        <div class="gsTabs">
+          <span>Equities/ETFs</span>
+          <span class="is-on">Options</span>
+        </div>
+        <div class="gsSelect muted" style="padding:3px 6px"><span>⌕ &nbsp;AAPL</span><span>×</span></div>
+        <div class="gsQuoteCard" style="padding:5px 7px;gap:3px">
+          <div style="font-size:6.3px;font-weight:500;color:#1e293b;white-space:nowrap">AAPL 19MAR19 Put 177.50</div>
+          <div class="gsQuoteLine"><span class="gsQuotePrice" style="font-size:11.5px">4.33</span><span class="gsQuoteChg">-0.17 &nbsp;-3.77%</span></div>
+          <div class="gsPhoneMetaStack">
+            <div>Bid × Size<b>4.60 × 41</b></div>
+            <div>Ask × Size<b>4.70 × 25</b></div>
+            <div>Volume<b>1,420</b></div>
+            <div>Contract size<b>100</b></div>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:4px;font-size:6px;color:#738091;line-height:1.3">
+          <div>Expiration<br><b style="color:#334155;font-weight:500">19 Mar 19</b></div>
+          <div>Strike<br><b style="color:#334155;font-weight:500">177.50</b></div>
+          <div>Type<br><b style="color:#334155;font-weight:500">Put</b></div>
+        </div>
+        <div class="gsField">
+          <div class="gsLabelRow"><span>Action</span></div>
+          <div class="gsSelect" style="padding:3.5px 6px"><span>Select</span><span>▾</span></div>
+        </div>
+        <div class="gsField">
+          <div class="gsLabelRow"><span>Quantity</span></div>
+          <div class="gsSelect muted" style="padding:3.5px 6px"><span>Enter contracts</span><span></span></div>
+        </div>
+        <div class="gsFootBtns" style="padding-top:5px">
+          <span class="gsBtnGhost">Cancel</span>
+          <span class="gsBtnPri" style="padding:4.5px 8px">Review Order</span>
+        </div>
+      </div>
+      <div class="gsHomeInd"></div>
+    </div>
+  </div>
+</figure>
+
+<!-- 01: WHICH TRADES CAN I MAKE? -->
+<section id="safeguards" class="chapter">
+  <div class="story">
+    <small>01　Which trades can I make?</small>
+    <h2>Balancing client autonomy with advisor-managed guardrails.</h2>
+    <div>
+      <p>Interviews with Goldman Sachs traders helped me balance client autonomy with account and product restrictions. When a client selected “Sell all” with no shares available, I surfaced the reason right beside the selection instead of letting the order fail silently.</p>
+    </div>
+  </div>
+
+  <figure class="wtStage wtSafeStage" id="wtSafeStage" aria-label="Goldman Sachs trading restrictions and inline validation">
+    <div class="wtSafeCanvas">
+      <!-- Left: Inline Validation Card + Mini Orders Status Backdrop -->
+      <div class="wtSafeLeft">
+        <div class="gsValCard is-err" id="wtValCard">
+          <div class="gsValField">
+            <label class="gsValLabel"><span>Action</span><span id="wtValHoldHint">Available AAPL shares: 0</span></label>
+            <button type="button" class="gsValCtrl" id="wtValActionBtn" aria-label="Toggle Action between Sell all and Buy">
+              <span id="wtValActionTxt">Sell all</span>
+              <span>▾</span>
+            </button>
+            <div class="gsValMsg" id="wtValMsg1">You have no shares to sell</div>
+          </div>
+          <div class="gsValField">
+            <label class="gsValLabel"><span>Quantity</span></label>
+            <div class="gsValCtrl is-qty" id="wtValQtyBox">
+              <span id="wtValQtyTxt">200</span>
+              <span style="font-size:11px;color:#94a3b8">Shares</span>
+            </div>
+            <div class="gsValMsg" id="wtValMsg2">You have no shares to sell</div>
+          </div>
+          <div class="gsValFoot">
+            <span id="wtValFootNote">Order blocked until position or action changes</span>
+            <button type="button" class="gsValSubmit" id="wtValSubmit">Review Order</button>
+          </div>
+        </div>
+
+        <div class="gsMiniOrders" aria-label="Order statuses including rejected and partially filled">
+          <table class="gsMiniTbl">
+            <thead>
+              <tr><th>Status</th><th>Action</th><th>Security</th><th>Qty</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Filled</td><td class="gsActBuy">Buy to open</td><td>AAPL 15MAY20 Call 282.50</td><td>100</td></tr>
+              <tr><td>Canceled</td><td class="gsActSell">Sell to open</td><td>AAPL 15MAY20 Call 282.50</td><td>100</td></tr>
+              <tr><td><span class="gsRej">Rejected ▲</span></td><td class="gsActBuy">Buy</td><td>AAPL</td><td>100</td></tr>
+              <tr><td>Expired</td><td class="gsActBuy">Buy</td><td>IBM</td><td>100</td></tr>
+              <tr><td>Partially filled / expired</td><td class="gsActSell">Sell</td><td>IBM</td><td>100</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right: AAPL Tradable Holdings + Contextual Data Warning -->
+      <div class="gsHoldCard">
+        <div class="gsPaneTop">
+          <div>
+            <div class="gsTicker" style="font-size:11px">AAPL<small style="font-size:9px">APPLE, INC. · NASDAQ</small></div>
+            <div class="gsQuoteLine"><span class="gsQuotePrice" style="font-size:19px">171.06</span><span class="gsQuoteChg" style="font-size:10px">-0.97 &nbsp;-0.56%</span></div>
+          </div>
+          <span class="gsClose" aria-hidden="true">×</span>
+        </div>
+        <div class="gsStampRow" style="font-size:8.5px"><span>↻ Mar 07, 2019 11:29AM EST</span></div>
+        <div class="gsTabs" style="font-size:10px">
+          <span class="is-on">Position</span>
+          <span>Goldman Sachs Research</span>
+          <span>News</span>
+        </div>
+
+        <div>
+          <div style="font-size:11.5px;font-weight:700;color:#1e293b">Tradable Holdings</div>
+          <div style="font-size:8.5px;color:#8a95a5;margin-top:2px">As of Feb 11, 2020 11:29AM EST</div>
+        </div>
+
+        <div class="gsHoldWarn" id="wtHoldWarn">
+          <div class="gsHoldWarnLeft">
+            <svg class="gsWarnTri" id="wtWarnIco" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M9.13 2.86a1 1 0 0 1 1.74 0l7.43 13.14A1 1 0 0 1 17.43 17.5H2.57a1 1 0 0 1-.87-1.5L9.13 2.86zM10 7.5a.9.9 0 0 0-.9.9v3.2a.9.9 0 0 0 1.8 0V8.4a.9.9 0 0 0-.9-.9zm0 7.5a1 1 0 1 0 0-2 1 1 0 0 0 0 2z"/></svg>
+            <span id="wtHoldWarnTxt">Some data unavailable. Refresh or try again later.</span>
+          </div>
+          <button type="button" class="gsRefreshBtn" id="wtHoldRefresh">Refresh</button>
+        </div>
+
+        <table class="gsHoldTbl">
+          <thead>
+            <tr><th>Security</th><th>Market Value</th><th>Unrealized G/L</th><th>Type</th><th>Qty</th><th>Unit Cost</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>AAPL</td><td>70,405</td><td class="pos">+12.20</td><td>Long</td><td>250</td><td>281.76</td></tr>
+            <tr><td>AAPL</td><td>91,526.5</td><td class="pos">+12.20</td><td>Short</td><td>-325</td><td>283.00</td></tr>
+            <tr><td>19MAR19 P177.50</td><td>64,250</td><td class="neg">-0.10</td><td>Long</td><td>250</td><td>277.00</td></tr>
+            <tr><td>18MAR19 P177.50</td><td>64,250</td><td>—</td><td>Long</td><td>325</td><td>260.00</td></tr>
+          </tbody>
+        </table>
+
+        <div style="font-size:11px;font-weight:700;color:#1e293b;margin-top:2px">Option Quote Details</div>
+        <div class="gsOptGrid">
+          <div><span>Bid × Ask (USD)</span><b>4.60 × 4.70</b></div>
+          <div><span>Option Type</span><b>Call</b></div>
+          <div><span>Bid × Ask (size)</span><b>41 × 21</b></div>
+          <div><span>Expiration Date</span><b>Mar 13, 2021</b></div>
+          <div><span>Last Trade Price</span><b>4.33</b></div>
+          <div><span>Strike Price</span><b>177.50</b></div>
+          <div><span>Contract Size</span><b>100</b></div>
+          <div><span>Today’s Volume</span><b>19,049,495</b></div>
+        </div>
+      </div>
+    </div>
+  </figure>
+</section>
+
+<!-- 02: HAS MY ORDER GONE THROUGH? -->
+<section id="status" class="chapter">
+  <div class="story">
+    <small>02　Has my order gone through?</small>
+    <h2>Separating submission from execution and making partial fills clear.</h2>
+    <div>
+      <p>In private wealth trading, an order is reviewed before it executes. I separated “Order received” from execution so clients wouldn’t mistake submission for a fill—and for partial fills, placed total, executed, and remaining shares side by side.</p>
+    </div>
+  </div>
+
+  <figure class="wtStage wtFlowStage" id="wtFlowStage" aria-label="Interactive Order Review to Confirmation and Open Orders Status Table prototype">
+    <div class="wtFlowHead">
+      <div class="wtFlowPills" role="group" aria-label="Order lifecycle steps">
+        <button type="button" class="wtFlowBtn" data-step="0" aria-pressed="true">1. Order review</button>
+        <button type="button" class="wtFlowBtn" data-step="1" aria-pressed="false">2. Order received</button>
+        <button type="button" class="wtFlowBtn" data-step="2" aria-pressed="false">3. Partially filled</button>
+        <button type="button" class="wtFlowBtn" data-step="3" aria-pressed="false">4. Filled</button>
+      </div>
+      <div class="wtFlowSummary">
+        <div><small>Total qty</small><b id="wtSumTot">100</b></div>
+        <div><small>Executed</small><b id="wtSumExe">0</b></div>
+        <div><small>Remaining</small><b id="wtSumRem">100</b></div>
+      </div>
+    </div>
+
+    <div class="gsPortal" id="wtPortal" data-step="0">
+      <!-- Top GS Nav -->
+      <div class="gsNav">
+        <div class="gsNavLeft">
+          <div class="gsLogo">Goldman<br>Sachs</div>
+          <div class="gsNavLinks">
+            <span>Portfolio</span><span>Transfers</span><span class="is-on">Trade</span><span>Banking</span><span>Insights</span><span>Markets</span><span>Documents</span><span>Tax Center</span>
+          </div>
+        </div>
+        <div class="gsNavRight">
+          <span class="gsIco" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg></span>
+          <span class="gsIco" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M4 11h8l-1-1.5V6.5a3 3 0 0 0-6 0v3L4 11z"/><path d="M6.8 13a1.3 1.3 0 0 0 2.4 0"/></svg><i class="gsDot"></i></span>
+          <span class="gsIco" aria-hidden="true"><svg viewBox="0 0 16 16"><circle cx="8" cy="5.5" r="2.6"/><path d="M3.2 13.5a4.8 4.8 0 0 1 9.6 0"/></svg></span>
+          <span>Sign Out</span>
+        </div>
+      </div>
+
+      <!-- Sub-toolbar -->
+      <div class="gsPortalSub">
+        <button type="button" class="gsTradeCta" id="wtPortalTradeBtn">Trade</button>
+        <div class="gsPortalFilters">
+          <span class="gsFilterBox">Status <b>All ▾</b></span>
+          <span class="gsFilterBox">Account <b>All ▾</b></span>
+          <span class="gsFilterBox"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="#1971d2" stroke-width="1.5" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="1.5"/><path d="M5 1.5v3M11 1.5v3M2 6.5h12"/></svg> <b>Today ▾</b></span>
+          <span class="gsFilterBox"><b>USD ▾</b></span>
+        </div>
+      </div>
+
+      <!-- Open Orders Table (1:1 replica of trading-orders.webp) -->
+      <div class="gsOrdersWrap">
+        <div class="gsOrdersHead">
+          <div class="gsOrdersTitle">Open orders <span class="gsCountPill" id="wtOpenCnt">20</span></div>
+          <span style="font-size:10px;color:#8a95a5">↻ Mar 07, 2019 11:29AM EST</span>
+        </div>
+        <table class="gsOrdersTbl">
+          <thead>
+            <tr>
+              <th>Status</th><th>Action</th><th>Security</th><th class="num">Total Quantity</th><th>Type</th><th class="num">Limit price</th><th>Time in Force</th><th class="num">Executed Quantity</th><th class="num">Remaining Quantity</th><th>Routing</th><th>Account</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-live" id="wtLiveRow">
+              <td id="wtLiveStatus">Pending</td>
+              <td class="gsActBuy">Buy</td>
+              <td><b>AAPL</b></td>
+              <td class="num hl" id="wtLiveTot">100</td>
+              <td>Limit</td>
+              <td class="num">177.50</td>
+              <td>Day</td>
+              <td class="num hl" id="wtLiveExe">0</td>
+              <td class="num hl" id="wtLiveRem">100</td>
+              <td>Auto</td>
+              <td>Aubrey...</td>
+            </tr>
+            <tr><td>In progress</td><td class="gsActSell">Sell to open</td><td>AAPL 15MAY20 C282.50</td><td class="num">1,000</td><td>Limit</td><td class="num">177.50</td><td>Day</td><td class="num">500</td><td class="num">500</td><td>Auto</td><td>Aubrey...</td></tr>
+            <tr><td class="gsStatusWarn">In progress (4d left)</td><td class="gsActBuy">Buy</td><td>AAPL</td><td class="num">1,000</td><td>Limit</td><td class="num">176.50</td><td>Day</td><td class="num">500</td><td class="num">500</td><td>TWAP</td><td>Aubrey...</td></tr>
+            <tr><td>In progress</td><td class="gsActBuy">Buy</td><td>IBM</td><td class="num">1,000</td><td>Market</td><td class="num">Market</td><td>At the open</td><td class="num">100</td><td class="num">900</td><td>Auto</td><td>Aubrey...</td></tr>
+            <tr><td>In progress</td><td class="gsActSell">Sell</td><td>IBM</td><td class="num">1,000</td><td>Stop Limit</td><td class="num">177.50/176.50</td><td>Day</td><td class="num">200</td><td class="num">800</td><td>Auto</td><td>Aubrey...</td></tr>
+            <tr><td>Pending</td><td class="gsActBuy">Buy</td><td>AAPL</td><td class="num">1,000</td><td>Limit</td><td class="num">177.50</td><td>May 20, 2020</td><td class="num">200</td><td class="num">800</td><td>VWAP</td><td>Aubrey...</td></tr>
+          </tbody>
+        </table>
+        <div class="gsOrdersFoot">
+          <div class="gsOrdersTitle">Closed orders <span class="gsCountPill" id="wtClosedCnt">40</span></div>
+          <span class="gsLink" style="font-size:11px">See More</span>
+        </div>
+      </div>
+
+      <!-- Step 0: Review Order Slide-over Drawer -->
+      <div class="gsPortalScrim" aria-hidden="true"></div>
+      <div class="gsReviewDrawer" aria-label="Review Order panel">
+        <div class="gsRevHead">
+          <h4>REVIEW ORDER</h4>
+          <span class="gsClose" style="font-size:15px" aria-hidden="true">×</span>
+        </div>
+        <div class="gsRevBanner">
+          Orders submitted here are reviewed by the Goldman Sachs trading desk before execution.
+        </div>
+        <div class="gsRevList">
+          <div class="gsRevRow"><span>Account</span><b>Aubrey Victoria Herrera (...567-8)</b></div>
+          <div class="gsRevRow"><span>Security</span><b>AAPL · Apple, Inc.</b></div>
+          <div class="gsRevRow"><span>Action</span><b style="color:#1971d2">Buy</b></div>
+          <div class="gsRevRow"><span>Quantity</span><b>100 Shares</b></div>
+          <div class="gsRevRow"><span>Order type</span><b>Limit · $177.50</b></div>
+          <div class="gsRevRow"><span>Time in Force</span><b>Day</b></div>
+          <div class="gsRevRow"><span>Estimated Total</span><b>$17,750.00</b></div>
+        </div>
+        <div class="gsRevFoot">
+          <button type="button" class="gsRevEdit" id="wtRevEdit">Edit</button>
+          <button type="button" class="gsRevSubmit" id="wtRevSubmit">Submit Order</button>
+        </div>
+      </div>
+
+      <!-- Step 1: Dark "Order received" Toast -->
+      <div class="gsToast" role="status" aria-live="polite">
+        <span class="gsToastCheck" aria-hidden="true">✓</span>
+        <span>Order received</span>
+        <span class="gsToastLink" id="wtToastView">View</span>
+      </div>
+    </div>
+  </figure>
+</section>
+</main>
+<footer><a href="./#trading">← Selected work</a><a href="mobile-design-system.html">Next · Mobile Design System ↗</a></footer>
+<script src="detail.js"></script>
+<script>
+/* 01 Safeguards Interactive Replica */
+(function(){
+  const stage = document.getElementById('wtSafeStage');
+  if(!stage) return;
+  const card = document.getElementById('wtValCard');
+  const pills = [...stage.querySelectorAll('.wtSafePill')];
+  const actBtn = document.getElementById('wtValActionBtn');
+  const actTxt = document.getElementById('wtValActionTxt');
+  const msg1 = document.getElementById('wtValMsg1');
+  const msg2 = document.getElementById('wtValMsg2');
+  const foot = document.getElementById('wtValFootNote');
+  const holdHint = document.getElementById('wtValHoldHint');
+  const warnBox = document.getElementById('wtHoldWarn');
+  const warnTxt = document.getElementById('wtHoldWarnTxt');
+  const refBtn = document.getElementById('wtHoldRefresh');
+
+  let mode = 'sell';
+  function setMode(m){
+    mode = m;
+    const isErr = m === 'sell';
+    card.classList.toggle('is-err', isErr);
+    pills.forEach(p => p.setAttribute('aria-pressed', p.dataset.mode === m ? 'true' : 'false'));
+    actTxt.textContent = isErr ? 'Sell all' : 'Buy';
+    holdHint.textContent = isErr ? 'Available AAPL shares: 0' : 'Buying power: $5,700.00';
+    msg1.textContent = isErr ? 'You have no shares to sell' : 'Eligible equity · Account approved';
+    msg2.textContent = isErr ? 'You have no shares to sell' : 'Within available cash limit';
+    foot.textContent = isErr ? 'Order blocked until position or action changes' : 'Ready to review before desk submission';
+  }
+  pills.forEach(p => p.addEventListener('click', () => setMode(p.dataset.mode)));
+  actBtn.addEventListener('click', () => setMode(mode === 'sell' ? 'buy' : 'sell'));
+
+  let refreshed = false;
+  refBtn.addEventListener('click', () => {
+    refreshed = !refreshed;
+    warnBox.classList.toggle('is-ok', refreshed);
+    warnTxt.textContent = refreshed
+      ? 'Holdings feed refreshed · All positions up to date.'
+      : 'Some data unavailable. Refresh or try again later.';
+    refBtn.textContent = refreshed ? 'Simulate outage' : 'Refresh';
+  });
+})();
+
+/* 02 Order Review -> Confirmation -> Open Orders Table Prototype */
+(function(){
+  const stage = document.getElementById('wtFlowStage');
+  if(!stage) return;
+  const portal = document.getElementById('wtPortal');
+  const btns = [...stage.querySelectorAll('.wtFlowBtn')];
+  const sumTot = document.getElementById('wtSumTot');
+  const sumExe = document.getElementById('wtSumExe');
+  const sumRem = document.getElementById('wtSumRem');
+  const liveStatus = document.getElementById('wtLiveStatus');
+  const liveTot = document.getElementById('wtLiveTot');
+  const liveExe = document.getElementById('wtLiveExe');
+  const liveRem = document.getElementById('wtLiveRem');
+  const openCnt = document.getElementById('wtOpenCnt');
+  const closedCnt = document.getElementById('wtClosedCnt');
+
+  const steps = [
+    { status:'Pending',     cls:'',              tot:'100', exe:'0',   rem:'100', open:'20', closed:'40' },
+    { status:'Pending',     cls:'',              tot:'100', exe:'0',   rem:'100', open:'21', closed:'40' },
+    { status:'In progress', cls:'gsStatusWarn',  tot:'100', exe:'60',  rem:'40',  open:'21', closed:'40' },
+    { status:'Filled',      cls:'gsStatusDone',  tot:'100', exe:'100', rem:'0',   open:'20', closed:'41' }
+  ];
+
+  let idx = 0, timer = 0, manual = false;
+  function render(i){
+    idx = i;
+    const s = steps[i];
+    portal.setAttribute('data-step', String(i));
+    btns.forEach((b, j) => b.setAttribute('aria-pressed', j === i ? 'true' : 'false'));
+    sumTot.textContent = s.tot;
+    sumExe.textContent = s.exe;
+    sumRem.textContent = s.rem;
+    liveStatus.textContent = s.status;
+    liveStatus.className = s.cls;
+    liveTot.textContent = s.tot;
+    liveExe.textContent = s.exe;
+    liveRem.textContent = s.rem;
+    openCnt.textContent = s.open;
+    closedCnt.textContent = s.closed;
+  }
+
+  function pick(i){
+    manual = true;
+    clearInterval(timer);
+    timer = 0;
+    render(i);
+  }
+  btns.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+  document.getElementById('wtRevSubmit').addEventListener('click', () => pick(1));
+  document.getElementById('wtToastView').addEventListener('click', () => pick(2));
+  document.getElementById('wtPortalTradeBtn').addEventListener('click', () => pick(0));
+
+  function startLoop(){
+    if(manual || timer) return;
+    timer = setInterval(() => render((idx + 1) % steps.length), 2800);
+  }
+  function stopLoop(){
+    clearInterval(timer);
+    timer = 0;
+  }
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(entries => {
+      if(entries[0].isIntersecting) startLoop();
+      else stopLoop();
+    }, { threshold: 0.25 }).observe(stage);
+  } else {
+    startLoop();
+  }
+})();
+</script>
+</body></html>

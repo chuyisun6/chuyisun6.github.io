@@ -192,7 +192,7 @@ const gsbVp=$('#gsbVp'),gsbCanvas=$('#gsbCanvas')
 if(gsbVp&&gsbCanvas){
  const fitGsb=()=>{
   const w=gsbVp.clientWidth,h=gsbVp.clientHeight
-  if(w&&h)gsbCanvas.style.setProperty('--gsb-s',Math.min((w-48)/820,(h-36)/470,0.94).toFixed(4))
+  if(w&&h)gsbCanvas.style.setProperty('--gsb-s',Math.min((w-110)/820,(h-86)/470,0.80).toFixed(4))
  }
  new ResizeObserver(fitGsb).observe(gsbVp)
  fitGsb()
@@ -249,11 +249,12 @@ function measure(){
  const heroTop=r.top+scrollY
  const pad=parseFloat(getComputedStyle(intro).paddingLeft)
  const row=(r.height-2*pad)*.43/4
- const size=Math.min((r.width-2*pad)/19.6,row*.54)
+ const size=Math.min((r.width-2*pad)/21.4,row*.48)
  const compact=narrow.matches
- const target=compact?Math.min(15,w*.039):Math.min(w*.00915,20)
- const step=compact?34:Math.max(26,Math.min(h*.048,w*.025))
- layout={r:{left:r.left,top:heroTop,bottom:heroTop+r.height,width:r.width,height:r.height},w,h,pad,row,size,compact,target,step,top:compact?72:h*.5-2*step,left:compact?22:w*.032,width:compact?w-44:w*.171}
+ const target=compact?Math.min(14,w*.036):Math.min(w*.0082,13.5)
+ const step=compact?32:Math.max(24,Math.min(h*.042,w*.022))
+ const dockLeft=Math.max(28,Math.min(56,w*.034))
+ layout={r:{left:r.left,top:heroTop,bottom:heroTop+r.height,width:r.width,height:r.height},w,h,pad,row,size,compact,target,step,top:compact?72:h*.5-2*step,left:compact?22:dockLeft,width:compact?w-44:Math.min(220,w*.152)}
  nav.style.width=(r.width-2*pad)+'px'
  nav.style.fontSize=size+'px'
  links.forEach(a=>a.style.height=row+'px')

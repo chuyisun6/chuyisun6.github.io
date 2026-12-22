@@ -105,7 +105,7 @@ body:is([data-scene="0"],[data-scene="2"]) .media{bottom:1%;overflow:hidden}
 .components.on .kit *,.phone.on iframe,.wireless.on .float{animation-play-state:paused!important}
 #copy section p,#bio li,#bio p,.words small,dialog article p{font:400 15px/1.6 Arial,sans-serif;letter-spacing:-.1px}
 #copy section p,.intro p{color:#dce1ef}
-.intro p{font-size:18px;line-height:1.6}
+.intro p{font-size:14px;line-height:1.52}
 #copy section p{max-width:38ch}
 .shopping #copy section p{max-width:min(60ch,62%)}
 @media(min-width:801px){.shopping .film{top:max(30%,155px)}}
