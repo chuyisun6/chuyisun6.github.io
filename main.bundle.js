@@ -215,6 +215,15 @@ if(twHpVp&&twHpCanvas){
  new ResizeObserver(fitTwHp).observe(twHpVp)
  fitTwHp()
 }
+const wtHpVp=$('.projTrading .projTrades .wtHeroGrid'),wtHpWin=$('.projTrading .projTrades .gsWin')
+if(wtHpVp&&wtHpWin){
+ const fitWtHp=()=>{
+  const w=wtHpVp.clientWidth
+  if(w)wtHpWin.style.setProperty('--wt-s',Math.min(w/650,1).toFixed(5))
+ }
+ new ResizeObserver(fitWtHp).observe(wtHpVp)
+ fitWtHp()
+}
 
 // Trigger Mobile Design System bubble pop-in when scrolled into view
 if(typeof IntersectionObserver!=='undefined'){

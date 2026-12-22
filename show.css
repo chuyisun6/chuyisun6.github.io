@@ -577,6 +577,7 @@ body:not([data-scene="-1"]) .heroSec::after,body:not([data-scene="-1"]) .heroSec
   aspect-ratio:auto;
   max-height:none;
   height:auto;
+  overflow:hidden;
   padding:clamp(34px,4vw,56px) clamp(24px,3.4vw,48px) clamp(38px,4.4vw,60px);
   border-top:1px solid rgba(255,255,255,.10);
   background:transparent;
@@ -586,16 +587,26 @@ body:not([data-scene="-1"]) .heroSec::after,body:not([data-scene="-1"]) .heroSec
   user-select:none;
 }
 .projTrading .projTrades .wtHeroGrid{
+  position:relative;
   display:block;
   max-width:650px;
   width:100%;
+  aspect-ratio:650/392;
   margin:0 auto;
+  animation:wtHpFloat 6.4s ease-in-out infinite alternate;
+  will-change:transform;
 }
 .projTrading .projTrades .gsWin{
+  position:absolute;
+  left:0;
+  top:0;
+  width:650px;
+  height:392px;
+  transform-origin:top left;
+  transform:scale(var(--wt-s,1));
   border-radius:10px;
   border:0;
   box-shadow:0 0 0 8px rgba(255,255,255,.10),0 24px 56px rgba(3,10,56,.36);
-  animation:wtHpFloat 6.4s ease-in-out infinite alternate;
   will-change:transform;
 }
 .projTrading .projTrades .gsNav{height:30px;padding:0 12px}
@@ -607,7 +618,8 @@ body:not([data-scene="-1"]) .heroSec::after,body:not([data-scene="-1"]) .heroSec
   grid-template-columns:56px minmax(0,1.2fr) minmax(0,.92fr);
   height:362px;
 }
-.projTrading .projTrades .gsChainPane{padding:9px 11px 0;gap:4.5px}
+.projTrading .projTrades .gsDimStrip{display:block}
+.projTrading .projTrades .gsChainPane{display:flex;padding:9px 11px 0;gap:4.5px}
 .projTrading .projTrades .gsOrderPane{padding:9px 12px 9px;gap:5px}
 .projTrading .projTrades .gsTicker{font-size:7.6px}
 .projTrading .projTrades .gsTicker small{font-size:6.4px}
@@ -636,6 +648,9 @@ body:not([data-scene="-1"]) .heroSec::after,body:not([data-scene="-1"]) .heroSec
 .projTrading .projTrades .gsFootBtns{padding-top:5px;gap:9px}
 .projTrading .projTrades .gsBtnGhost{font-size:6.8px}
 .projTrading .projTrades .gsBtnPri{font-size:6.8px;padding:4.5px 9.5px}
+@media(max-width:640px){
+  .projTrading .projTrades{padding:22px 14px 26px}
+}
 @keyframes wtHpFloat{
   0%{transform:translate3d(0,3px,0)}
   100%{transform:translate3d(0,-7px,0)}
