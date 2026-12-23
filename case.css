@@ -553,10 +553,27 @@ body{overflow-x:visible}
 main>figure.heroSpecLead{width:100%;max-width:none;margin:0 auto 38px;border-radius:clamp(14px,1.7vw,26px);overflow:hidden;border:0}
 .heroSpecVp{position:relative;width:100%;aspect-ratio:1180/640;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse 62% 72% at 14% 38%,#c6c6e6 0%,transparent 72%),radial-gradient(ellipse 56% 70% at 52% 14%,#d0dfef 0%,transparent 68%),radial-gradient(ellipse 64% 76% at 88% 82%,#9db6e2 0%,transparent 74%),linear-gradient(122deg,#c2c4e3 0%,#c2d3e7 46%,#aecae5 74%,#9db6e2 100%);user-select:none}
 .heroSpecCanvas,.heroSpecCanvas *{box-sizing:border-box}
-.heroSpecCanvas{position:absolute;top:0;left:0;width:1180px;height:640px;transform-origin:0 0;transform:scale(var(--hero-scale,1));display:flex;align-items:center;justify-content:center;font-family:"Goldman Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#0b0e14}
+.heroSpecCanvas{position:absolute;top:0;left:0;z-index:2;width:1180px;height:640px;transform-origin:0 0;transform:scale(var(--hero-scale,1));display:flex;align-items:center;justify-content:center;font-family:"Goldman Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;color:#0b0e14}
+.heroGoldenSvg{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.hgLine{fill:none;stroke:rgba(255,255,255,.42);stroke-width:.9;vector-effect:non-scaling-stroke}
+.hgLineSoft{fill:none;stroke:rgba(255,255,255,.26);stroke-width:.8;vector-effect:non-scaling-stroke}
+.hgArc{fill:none;stroke:rgba(255,255,255,.32);stroke-width:.9;vector-effect:non-scaling-stroke}
+.hgPulse{fill:none;stroke:url(#heroPulseGrad);stroke-width:1.45;stroke-linecap:round;vector-effect:non-scaling-stroke;opacity:.92}
+.hgPulse.p1{stroke-dasharray:140 1200;animation:hgTrace1 7.2s linear infinite}
+.hgPulse.p2{stroke-dasharray:120 1100;animation:hgTrace2 8.8s linear -2.4s infinite}
+.hgPulse.p3{stroke-dasharray:110 980;animation:hgTrace3 6.6s linear -4.1s infinite}
+.hgPulse.p4{stroke-dasharray:160 1400;animation:hgTrace4 9.6s linear -1.5s infinite}
+@keyframes hgTrace1{from{stroke-dashoffset:1340}to{stroke-dashoffset:0}}
+@keyframes hgTrace2{from{stroke-dashoffset:0}to{stroke-dashoffset:1220}}
+@keyframes hgTrace3{from{stroke-dashoffset:1090}to{stroke-dashoffset:0}}
+@keyframes hgTrace4{from{stroke-dashoffset:1560}to{stroke-dashoffset:0}}
+.hgNode{fill:rgba(255,255,255,.92);filter:drop-shadow(0 0 4px rgba(255,255,255,.85));animation:hgNodeTwinkle 4.2s ease-in-out infinite alternate}
+.hgNode.n2{animation-delay:-1.4s}
+.hgNode.n3{animation-delay:-2.8s}
+@keyframes hgNodeTwinkle{0%{opacity:.45;transform:scale(.85)}100%{opacity:1;transform:scale(1.15)}}
 .hsCluster{display:flex;flex-direction:column;align-items:center;gap:22px}
-.hsGlass{background:rgba(255,255,255,.80);backdrop-filter:blur(28px) saturate(1.18);-webkit-backdrop-filter:blur(28px) saturate(1.18);border:1px solid rgba(255,255,255,.92);box-shadow:0 8px 24px rgba(16,27,43,.085),0 1px 2px rgba(16,27,43,.04)}
-.hsSegTrack{background:rgba(244,246,249,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.95);box-shadow:0 6px 20px rgba(16,27,43,.065),0 1px 2px rgba(16,27,43,.03)}
+.hsGlass{background:rgba(255,255,255,.74);backdrop-filter:blur(28px) saturate(1.18);-webkit-backdrop-filter:blur(28px) saturate(1.18);border:1px solid rgba(255,255,255,.86);box-shadow:0 8px 24px rgba(16,27,43,.085),0 1px 2px rgba(16,27,43,.04)}
+.hsSegTrack{background:rgba(244,246,249,.78);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.86);box-shadow:0 6px 20px rgba(16,27,43,.065),0 1px 2px rgba(16,27,43,.03)}
 .hsTopTabBar{position:relative;height:74px;padding:4px;border-radius:999px;display:inline-grid;grid-template-columns:repeat(4,120px);align-items:center}
 .hsTopTabThumb{position:absolute;top:4px;bottom:4px;left:4px;width:120px;border-radius:999px;background:rgba(16,27,43,.065);box-shadow:inset 0 1px 0 rgba(255,255,255,.75);transform:translate3d(0,0,0);transition:transform .62s var(--ease);z-index:0}
 .hsTopTab{position:relative;z-index:1;height:66px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:12px;font-weight:400;letter-spacing:-.01em;color:#0b0e14}

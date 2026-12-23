@@ -270,7 +270,7 @@ function measure(){
  render()
 }
 
-function toggle(on){document.body.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);menu.textContent=on?'Close':'Index'}
+function toggle(on){document.body.classList.toggle('open',on);menu.setAttribute('aria-expanded',on);menu.setAttribute('aria-label',on?'Close menu':'Open menu')}
 menu.onclick=()=>toggle(!document.body.classList.contains('open'))
 addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)})
 
