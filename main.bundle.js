@@ -187,6 +187,21 @@ all('a.more').forEach(a=>{
 })
 addEventListener('pageshow',()=>{clearTimeout(navTimer);document.body.classList.remove('expanding','pw-open');if(expandOverlay)expandOverlay.style.opacity='0';all('a.more').forEach(a=>delete a.dataset.go)})
 
+// Make the bottom visual stage (.projStage) of each homepage project clickable (same as clicking "More details")
+all('.projBox .projStage').forEach(stage=>{
+ const more=stage.closest('.projBox')?.querySelector('a.more')
+ if(!more)return
+ stage.setAttribute('tabindex','0')
+ stage.setAttribute('role','link')
+ stage.addEventListener('click',e=>{
+  if(e.target.closest('a,button'))return
+  more.click()
+ })
+ stage.addEventListener('keydown',e=>{
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();more.click()}
+ })
+})
+
 // Responsive proportional scaling for Mobile Design System bubbles & Home App hero
 const gsbVp=$('#gsbVp'),gsbCanvas=$('#gsbCanvas')
 if(gsbVp&&gsbCanvas){
